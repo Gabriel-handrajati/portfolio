@@ -17,7 +17,8 @@ Tahapan implementasi website portfolio sesuai [DESIGN.md](DESIGN.md). Kerjakan b
 | 2. Hero | Selesai | `Hero.astro`. Konten dan badge di `profile.ts`, foto di `src/assets/profile.png` |
 | 3. Selected Projects | Selesai | `ProjectCard.astro`, `ProjectList.astro`, 3 proyek di `src/content/projects/`. Konten masih placeholder dari Figma, link proyek masih placeholder |
 | 4. Work Experience | Selesai | `ExperienceItem.astro`, data di `profile.experience`. Isi masih placeholder dari Figma (peran, perusahaan, periode) sampai diganti data asli |
-| 5–8 | Belum | |
+| 5. About Me & Expertise | Selesai | `AboutSection.astro`, `Card.astro`, `AboutText.astro`, data di `profile.about` dan `profile.expertise`. Isi dan foto masih placeholder dari Figma (foto bukan pemilik) |
+| 6–8 | Belum | |
 
 ## Pertanyaan terbuka
 

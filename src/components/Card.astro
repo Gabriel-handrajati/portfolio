@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'li';
+}
+
+// Size and padding come from the parent grid via `class`, not from variants.
+const { as: Tag = 'div', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['rounded-lg border border-border/30 bg-white shadow-sm', className]} {...rest}>
+  <slot />
+</Tag>

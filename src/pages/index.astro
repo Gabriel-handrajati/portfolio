@@ -1,4 +1,5 @@
 ---
+import AboutSection from '../components/AboutSection.astro';
 import Button from '../components/Button.astro';
 import ExperienceItem from '../components/ExperienceItem.astro';
 import Hero from '../components/Hero.astro';
@@ -45,23 +46,9 @@ const textLink = 'inline-flex min-h-11 items-center font-semibold text-accent un
     </div>
   </section>
 
+  <AboutSection />
+
   <div class="container-page">
-
-  <section id="about" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-tentang">
-    <SectionHeader title="Tentang" titleId="judul-tentang" />
-    <div class="max-w-2xl">
-      <p>{profile.about}</p>
-      {profile.expertise.length > 0 && (
-        <div class="mt-5">
-          <h3 class="text-h3">Keahlian</h3>
-          <ul class="mt-2 list-disc pl-5 text-ink-muted">
-            {profile.expertise.map((skill) => <li>{skill}</li>)}
-          </ul>
-        </div>
-      )}
-    </div>
-  </section>
-
   <section id="contact" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-kontak">
     <SectionHeader title="Kontak" titleId="judul-kontak" />
     <div class="max-w-2xl">

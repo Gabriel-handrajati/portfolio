@@ -13,9 +13,16 @@ export type IconName =
   | 'arrow-up-right'
   | 'check-circle'
   | 'cloud'
+  | 'code-block'
+  | 'compass'
   | 'download'
   | 'layers'
-  | 'tools';
+  | 'palette'
+  | 'server'
+  | 'sparkle'
+  | 'terminal'
+  | 'tools'
+  | 'web';
 
 interface Props extends Omit<HTMLAttributes<'svg'>, 'width' | 'height'> {
   name: IconName;

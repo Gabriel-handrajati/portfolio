@@ -1,0 +1,15 @@
+---
+interface Props {
+  entry: { label: string; title: string; body: string };
+  /** Gap between label, title, and body: 12 px (default) or 8 px. */
+  compact?: boolean;
+}
+
+const { entry, compact = false } = Astro.props;
+---
+
+<div class:list={['flex flex-col pt-1.25', compact ? 'gap-2' : 'gap-3']}>
+  <p class="font-mono text-label-sm font-medium text-accent uppercase">{entry.label}</p>
+  <h3 class="pt-0.75 text-h4 text-ink">{entry.title}</h3>
+  <p class="text-body-sm text-ink-muted">{entry.body}</p>
+</div>

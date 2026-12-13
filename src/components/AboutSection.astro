@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+import AboutText from './AboutText.astro';
+import Card from './Card.astro';
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+
+const { biography, philosophy, education, exploring } = profile.about;
+---
+
+<section id="about" class="section-y bg-gray" aria-labelledby="about-title">
+  <div class="container-page flex flex-col gap-12">
+    <SectionHeader label="03 / ABOUT & EXPERTISE" title="About Me & Expertise" titleId="about-title" />
+
+    <div class="grid gap-6 pt-4 lg:grid-cols-12">
+      <Card class="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8 lg:col-span-7">
+        <Image
+          src={biography.photo.src}
+          alt={biography.photo.alt}
+          widths={[324, 512]}
+          sizes="324px"
+          class="size-44 shrink-0 rounded-lg object-cover"
+        />
+        <AboutText entry={biography} />
+      </Card>
+
+      <Card class="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-5">
+        <AboutText entry={philosophy} />
+        <p class="flex items-center gap-2 font-mono text-label font-medium text-accent">
+          <Icon name="compass" class="shrink-0" />
+          {philosophy.focus}
+        </p>
+      </Card>
+
+      <Card class="grid gap-6 p-6 sm:p-8 md:grid-cols-2 md:gap-8 lg:col-span-12">
+        <AboutText entry={education} compact />
+        <div class="border-t border-border/50 pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+          <AboutText entry={exploring} compact />
+        </div>
+      </Card>
+    </div>
+
+    {profile.expertise.length > 0 && (
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list" aria-label="Expertise">
+        {profile.expertise.map((item) => (
+          <Card as="li" class="flex flex-col gap-3 p-6">
+            <span class="flex size-10 items-center justify-center rounded-sm bg-accent-soft text-accent">
+              <Icon name={item.icon} size={24} />
+            </span>
+            <h3 class="font-sans text-body-lg/6.5 font-semibold text-ink">{item.title}</h3>
+            <p class="text-body-sm text-ink-muted">{item.description}</p>
+          </Card>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

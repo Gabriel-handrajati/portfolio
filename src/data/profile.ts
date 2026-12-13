@@ -1,6 +1,15 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import type { ImageMetadata } from 'astro';
 import type { IconName } from '../components/Icon.astro';
+import aboutPhoto from '../assets/about-photo.png';
+
+interface AboutEntry {
+  /** Small mono label above the title, e.g. "BIOGRAPHY". */
+  label: string;
+  title: string;
+  body: string;
+}
 
 interface Profile {
   name?: string;
@@ -9,8 +18,13 @@ interface Profile {
   intro: string;
   /** Floating badges around the hero portrait. */
   highlights: { label: string; icon: IconName }[];
-  about: string;
-  expertise: string[];
+  about: {
+    biography: AboutEntry & { photo: { src: ImageMetadata; alt: string } };
+    philosophy: AboutEntry & { focus: string };
+    education: AboutEntry;
+    exploring: AboutEntry;
+  };
+  expertise: { title: string; description: string; icon: IconName }[];
   experience: {
     role: string;
     organization: string;
@@ -41,8 +55,64 @@ export const profile: Profile = {
     { label: 'UI/UX Engineering', icon: 'tools' },
     { label: 'Context Engineering', icon: 'cloud' },
   ],
-  about: 'Saya menggunakan proyek pribadi untuk mencoba teknologi yang berbeda dan memahami kapan masing-masing cocok dipakai.',
-  expertise: [],
+  // PLACEHOLDER: About copy, photo, education, and expertise are from Figma, not the owner's real data.
+  // The photo shows a stock person, not the owner. Replace all of it before publishing.
+  about: {
+    biography: {
+      label: 'Biography',
+      title: 'Engineering with Editorial Restraint',
+      body: "I'm a software developer based in Berlin who believes great software feels effortless. I enjoy working at the intersection of distributed backend architecture and tactile, minimalist user interfaces.",
+      photo: { src: aboutPhoto, alt: 'A developer working on a laptop at a desk in a bright office' },
+    },
+    philosophy: {
+      label: 'Philosophy',
+      title: 'Clarity Over Complexity',
+      body: 'Every abstraction should earn its keep. I prioritize maintainable codebases, accessible design systems, and thoughtful performance budgets over unnecessary tooling.',
+      focus: 'Systems-first mindset',
+    },
+    education: {
+      label: 'Education',
+      title: 'B.Sc. in Computer Science',
+      body: 'Focused on software engineering, human-computer interaction, and distributed systems architecture.',
+    },
+    exploring: {
+      label: 'Currently Exploring',
+      title: 'Local-First Sync & AI Tooling',
+      body: 'Deepening my work with CRDTs, edge compute runtimes, and deterministic evaluation pipelines for AI-assisted developer workflows.',
+    },
+  },
+  expertise: [
+    {
+      title: 'Frontend Development',
+      description: 'React, Next.js, TypeScript, Tailwind CSS, and accessible component architectures.',
+      icon: 'web',
+    },
+    {
+      title: 'Backend Development',
+      description: 'Node.js, Go, Python, PostgreSQL, REST & GraphQL APIs, and event-driven services.',
+      icon: 'server',
+    },
+    {
+      title: 'Software Engineering',
+      description: 'System design, automated testing, CI/CD pipelines, and clean modular architecture.',
+      icon: 'code-block',
+    },
+    {
+      title: 'UI/UX Design',
+      description: 'Design systems, typography hierarchy, Figma prototyping, and micro-interactions.',
+      icon: 'palette',
+    },
+    {
+      title: 'AI-Assisted Development',
+      description: 'LLM integration, structured outputs, semantic search, and developer productivity tools.',
+      icon: 'sparkle',
+    },
+    {
+      title: 'Developer Tools',
+      description: 'Docker, Git, GitHub Actions, Linux environments, and observability instrumentation.',
+      icon: 'terminal',
+    },
+  ],
   // PLACEHOLDER: roles, companies, and periods are copy from Figma. Replace with real experience before publishing.
   experience: [
     {
