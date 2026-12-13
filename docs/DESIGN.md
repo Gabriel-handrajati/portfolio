@@ -33,7 +33,7 @@ Untuk detail per section (copy, ukuran, aset), panggil `get_design_context` per 
 1. **Nav**: logo teks "Gabriel." di kiri. Di kanan, 4 link teks ("Portfolio", "Experience", "About Me & Expertise", "Contact"; Inter Medium 15/24, `ink-muted`, jarak 32 px) dan 1 tombol CTA pill "Download CV" dengan ikon unduh (latar `ink`, teks `bg`). Padding nav 16 × 32.
 2. **Hero**: latar `surface-3`. Teks "DEVELOPER" berukuran sangat besar dan pudar (`ink` 4%) di latar. Pill sapaan "Hey, I'm Gabriel Handrajati" (putih 80%, blur 4 px, titik `accent-fill`) di atas H1. Headline "AI Augmented Software Engineer & Technology Enthusiast.", paragraf intro, dan 2 tombol. Di kanan foto profil dalam arch bergradien `accent-fill` ke `contact` (radius atas pill, `shadow-md`) dengan 6 badge mengambang (putih, border 30%, `shadow-sm`, ikon 16 px warna `accent`).
 3. **Selected Projects**: latar `gray` (`#dbdbdb`). Label "01 / WORK", judul "Selected Projects", dan deskripsi singkat. Berisi 3 proyek (Aetheris Cloud, Lumina Studio, Synthetix AI), terverifikasi dari struktur node `19:73`. Proyek keempat tidak ada. Posisi mockup dan teks berselang-seling kiri-kanan. Tiap proyek: mockup, nomor (mono 13, `accent`) + garis 32 px + kategori (mono 11), judul H3, deskripsi (Inter 15/24), tag teknologi, tombol "View Project" (`primary` md) dan link "GitHub Repository" (`text`). Data di content collection `projects` (`src/content/projects/*.md`): `title`, `category`, `summary`, `stack`, `order`, `visual`, `visualAlt`, `github`, `demo`. Isi saat ini adalah copy Figma sebagai placeholder (ditandai komentar `PLACEHOLDER` di tiap file). Gambar mockup dari Figma hanya 512 × 279 px, jadi sedikit buram di desktop sampai diganti mockup asli.
-4. **Work Experience**: judul "My Professional Journey". Timeline 3 entri. Kolom kiri: periode, jabatan, perusahaan. Kolom kanan: ringkasan dan daftar poin. Contoh jabatan: "Senior Software Engineer", "Full-Stack Developer", "Software Engineer".
+4. **Work Experience**: latar `surface-2` penuh selebar layar. Label "02 / EXPERIENCE", judul "My Professional Journey" (tanpa deskripsi). Daftar 3 entri dipisah garis `border` 1 px (tanpa garis di atas entri pertama), padding entri 40 px. Kolom kiri (4 dari 12 kolom): periode (JetBrains Mono 13/18, `accent`), jabatan H4 (Space Grotesk Bold 22/28), perusahaan (Inter Semi Bold 16/24, `ink-muted`). Kolom kanan (8 kolom): ringkasan (Inter 15/24, `ink-muted`), poin dengan ikon `check-circle` 18 px `accent` (gap 10, poin berjarak 8), lalu tag teknologi varian `plain`. Data di `profile.experience` (`src/data/profile.ts`): `role`, `organization`, `start`, `end` (kosong berarti "Present"), `summary`, `highlights`, `stack`. Isi saat ini copy Figma sebagai placeholder (ditandai komentar `PLACEHOLDER`).
 5. **About Me & Expertise**: kartu dengan ukuran bervariasi. Isi: kartu besar dengan gambar ("Engineering with Editorial Restraint"), kartu "Clarity Over Complexity", kartu pendidikan (B.Sc. in Computer Science), kartu workflow ("Local-First Sync & AI Tooling"), lalu grid 6 kartu keahlian (Frontend Development, Backend Development, Software Engineering, UI/UX Design, AI Assisted Development, Developer Tools).
 6. **Contact**: blok latar biru tua penuh. Judul "Let's Build Something Meaningful Together.", paragraf, dan tombol. Detail lain: **[cek Figma]**.
 7. **Footer**: logo, link navigasi, ikon GitHub dan LinkedIn, link "Back to top" dengan ikon.
@@ -78,6 +78,7 @@ Tiga font. Semuanya ditentukan oleh Figma, jadi jangan diganti.
 | H1 hero | Space Grotesk Bold | 64 / 68 | -1.92 |
 | H2 section | Space Grotesk Bold | 44 / 50 | -0.88 |
 | H3 judul proyek | Space Grotesk Bold | 28 / 34 | -0.42 |
+| H4 jabatan (Experience) | Space Grotesk Bold | 22 / 28 | -0.22 |
 | Logo | Space Grotesk Bold | 22 / 28 | -0.55 |
 | Body besar | Inter | 18 / 28 | — |
 | Body | Inter | 16 / 26, 15 / 24 | — |
@@ -106,10 +107,10 @@ Pemetaan tracking ke peran diambil dari kemunculan bersama di kode Figma. Verifi
 | Komponen | Dipakai di | Catatan |
 |---|---|---|
 | `Button` | Nav, Hero, Projects, Contact | Inter Semi Bold 16/24, ikon 18 px, gap 8. Varian: `primary` (latar `accent-fill`, teks putih, radius 8), `secondary` (latar putih, border `border`, radius 8), `ink` (latar `ink`, teks `bg`, pill), `text` (teks `ink`, gap 6, tanpa latar). Ukuran: `md` 10 × 20 (tinggi 44), `lg` 14 × 28 (tinggi 52, `primary` + `shadow-sm`). Hover dan active tidak ada di Figma, jadi memakai token yang ada: `primary` menjadi `accent`, `secondary` menjadi `surface-1`, `ink` menjadi `ink-muted`, `text` diberi underline, dan semua turun 1 px saat ditekan. |
-| `Tag` / chip | Projects, Experience, About | Pill, latar putih, border `border` 40%, padding 6 × 12 (+1 px border, tinggi 30), JetBrains Mono Medium 11/16, `ink-muted` |
+| `Tag` / chip | Projects, Experience, About | Pill, latar putih, JetBrains Mono Medium 11/16, `ink-muted`. Varian `outline` (default, Projects): border `border` 40%, padding 6 × 12 (+1 px border, tinggi 30). Varian `plain` (Experience): tanpa border, padding 4 × 12 (tinggi 24) |
 | `SectionHeader` | Projects, Experience, About | Label JetBrains Mono 13/18 warna `accent` (mis. "01 / WORK"), gap 12, H2. Deskripsi opsional Inter 15/24 `ink-muted`, maks 448 px, rata bawah di kanan |
 | `ProjectCard` | Projects | Layout selang-seling, diatur lewat prop |
-| `ExperienceItem` | Experience | Grid dua kolom |
+| `ExperienceItem` | Experience | `<li>` dengan grid 12 kolom (4/8, gap 48) mulai 1024 px. Periode memakai `<time>` |
 | `Card` | About | Kartu dengan border dan radius. Ukuran ditentukan grid, bukan varian komponen |
 | `Icon` | Semua | SVG dari Figma di `src/assets/icons/`. `fill` diganti `currentColor` agar ikut warna teks tombol (warnanya di Figma selalu sama dengan teks). Ikon dekoratif memakai `aria-hidden` |
 
@@ -142,6 +143,8 @@ Figma hanya berisi desktop 1280 px. Catat setiap keputusan mobile/tablet di sini
 - Selected Projects (node `19:63`): latar `gray` penuh selebar layar. Header ke daftar 64 px, antarproyek 96 px (48 dan 64 px di bawah 1024 px). Mulai 1024 px tiap proyek memakai grid 12 kolom (gap 48): mockup 7 kolom, teks 5 kolom, berselang-seling lewat prop `imagePosition`. Di bawah 1024 px satu kolom, selalu mockup lalu teks.
 - Mockup proyek: kartu putih (border 30%, radius 12, padding 12, `shadow-md`), gambar `aspect-ratio` 663/400 dengan `object-cover` dan radius 8. Tinggi kartu 426 px di 1280 px tanpa baris grid tetap, jadi tetap proporsional di layar lain.
 - "View Project" dan "GitHub Repository": atas keputusan pemilik, tampil seperti Figma walau URL belum ada. Tanpa URL keduanya menjadi `<button aria-disabled="true">` dengan teks tersembunyi "<judul> (link coming soon)". Begitu `demo` atau `github` diisi di file proyek, keduanya otomatis menjadi link.
+- Work Experience (node `19:176`): header ke daftar 64 px (48 px di bawah 1024 px). Mulai 1024 px tiap entri dua kolom (4/8 dari 12, gap 48), sama seperti Figma di 1280 px. Di bawah 1024 px satu kolom (periode, jabatan, perusahaan, lalu ringkasan, poin, tag) dengan gap 16. Tag teknologi membungkus ke baris baru jika tidak muat.
+- Periode Experience: atas keputusan pemilik memakai en dash dengan spasi ("2023 – Present"), bukan em dash seperti di Figma.
 - Font: hanya subset latin yang dimuat (konten berbahasa Indonesia/Inggris). Inter 400 dan Space Grotesk 700 di-preload. Fallback Arial memakai `size-adjust` buatan Astro agar layout tidak bergeser saat font dimuat.
 
 ## Catatan antislop

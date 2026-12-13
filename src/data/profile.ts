@@ -14,8 +14,13 @@ interface Profile {
   experience: {
     role: string;
     organization: string;
-    period: string;
+    /** Year as YYYY. */
+    start: string;
+    /** Year as YYYY. Leave out for a current role ("Present"). */
+    end?: string;
     summary: string;
+    highlights: string[];
+    stack: string[];
   }[];
   cv?: string;
   email?: string;
@@ -38,7 +43,47 @@ export const profile: Profile = {
   ],
   about: 'Saya menggunakan proyek pribadi untuk mencoba teknologi yang berbeda dan memahami kapan masing-masing cocok dipakai.',
   expertise: [],
-  experience: [],
+  // PLACEHOLDER: roles, companies, and periods are copy from Figma. Replace with real experience before publishing.
+  experience: [
+    {
+      role: 'Senior Software Engineer',
+      organization: 'Northstar Systems',
+      start: '2023',
+      summary:
+        'Leading core frontend architecture and full-stack product delivery for enterprise cloud-native workflows, collaborating closely with product design and platform engineering.',
+      highlights: [
+        'Architected a modular micro-frontend shell and shared design system adopted across multiple product squads.',
+        'Designed real-time WebSocket data pipelines and resilient API gateways for high-throughput client dashboards.',
+      ],
+      stack: ['TypeScript', 'React', 'Node.js', 'GraphQL'],
+    },
+    {
+      role: 'Full-Stack Developer',
+      organization: 'Vanguard Digital',
+      start: '2021',
+      end: '2023',
+      summary:
+        'Built end-to-end web applications, RESTful services, and interactive data-driven interfaces for fintech and SaaS clients.',
+      highlights: [
+        'Delivered accessible, responsive client portals with strict WCAG compliance and automated end-to-end testing.',
+        'Streamlined CI/CD deployment workflows using containerized environments and infrastructure-as-code.',
+      ],
+      stack: ['Next.js', 'Python', 'PostgreSQL', 'Docker'],
+    },
+    {
+      role: 'Software Engineer',
+      organization: 'Atelier Interactive',
+      start: '2019',
+      end: '2021',
+      summary:
+        'Focused on frontend engineering, micro-interactions, and editorial web experiences for design-forward brands.',
+      highlights: [
+        'Translated complex editorial layouts into fluid, responsive CSS Grid systems and smooth motion choreography.',
+        'Partnered with UX designers to prototype interactive product concepts and component libraries.',
+      ],
+      stack: ['JavaScript', 'Vue.js', 'Tailwind CSS'],
+    },
+  ],
   cv: '/cv.pdf',
 };
 

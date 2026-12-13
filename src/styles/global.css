@@ -37,6 +37,9 @@
   --text-h3: clamp(1.5rem, 1.402rem + 0.435vw, 1.75rem);
   --text-h3--line-height: 1.214;
   --text-h3--letter-spacing: -0.015em;
+  --text-h4: 1.375rem;
+  --text-h4--line-height: 1.75rem;
+  --text-h4--letter-spacing: -0.01em;
   --text-logo: 1.375rem;
   --text-logo--line-height: 1.75rem;
   --text-logo--letter-spacing: -0.025em;

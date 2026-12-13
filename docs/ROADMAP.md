@@ -16,7 +16,8 @@ Tahapan implementasi website portfolio sesuai [DESIGN.md](DESIGN.md). Kerjakan b
 | 1. Navigation bar | Selesai | `SiteNav.astro`. "Download CV" masih placeholder sampai `public/cv.pdf` ditambahkan |
 | 2. Hero | Selesai | `Hero.astro`. Konten dan badge di `profile.ts`, foto di `src/assets/profile.png` |
 | 3. Selected Projects | Selesai | `ProjectCard.astro`, `ProjectList.astro`, 3 proyek di `src/content/projects/`. Konten masih placeholder dari Figma, link proyek masih placeholder |
-| 4–8 | Belum | |
+| 4. Work Experience | Selesai | `ExperienceItem.astro`, data di `profile.experience`. Isi masih placeholder dari Figma (peran, perusahaan, periode) sampai diganti data asli |
+| 5–8 | Belum | |
 
 ## Pertanyaan terbuka
 
