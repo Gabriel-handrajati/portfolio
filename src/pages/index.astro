@@ -1,6 +1,7 @@
 ---
 import AboutSection from '../components/AboutSection.astro';
 import Button from '../components/Button.astro';
+import ContactSection from '../components/ContactSection.astro';
 import ExperienceItem from '../components/ExperienceItem.astro';
 import Hero from '../components/Hero.astro';
 import ProjectList from '../components/ProjectList.astro';
@@ -12,7 +13,6 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 const projects = await getProjects();
 const showArchive = projects.length > homeProjectLimit;
 const title = profile.name ? `${profile.name} | Portofolio` : 'Portofolio Developer';
-const textLink = 'inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 hover:decoration-2';
 ---
 
 <SiteLayout title={title} description={profile.intro} home>
@@ -48,20 +48,5 @@ const textLink = 'inline-flex min-h-11 items-center font-semibold text-accent un
 
   <AboutSection />
 
-  <div class="container-page">
-  <section id="contact" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-kontak">
-    <SectionHeader title="Kontak" titleId="judul-kontak" />
-    <div class="max-w-2xl">
-      {profile.email || profile.github || profile.linkedin ? (
-        <ul class="flex flex-wrap gap-x-6" role="list">
-          {profile.email && <li><a class={textLink} href={`mailto:${profile.email}`}>Email</a></li>}
-          {profile.github && <li><a class={textLink} href={profile.github}>GitHub</a></li>}
-          {profile.linkedin && <li><a class={textLink} href={profile.linkedin}>LinkedIn</a></li>}
-        </ul>
-      ) : (
-        <p class="text-ink-muted">Informasi kontak belum dipublikasikan.</p>
-      )}
-    </div>
-  </section>
-  </div>
+  <ContactSection />
 </SiteLayout>

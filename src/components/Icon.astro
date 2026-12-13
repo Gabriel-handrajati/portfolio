@@ -10,9 +10,11 @@ const icons = import.meta.glob<{ default: (props: Record<string, unknown>) => un
 export type IconName =
   | 'arrow-down'
   | 'arrow-right'
+  | 'arrow-up'
   | 'arrow-up-right'
   | 'check-circle'
   | 'cloud'
+  | 'code'
   | 'code-block'
   | 'compass'
   | 'download'
@@ -22,7 +24,8 @@ export type IconName =
   | 'sparkle'
   | 'terminal'
   | 'tools'
-  | 'web';
+  | 'web'
+  | 'work';
 
 interface Props extends Omit<HTMLAttributes<'svg'>, 'width' | 'height'> {
   name: IconName;

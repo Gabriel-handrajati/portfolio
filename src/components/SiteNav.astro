@@ -1,4 +1,5 @@
 ---
+import { sectionLinks as links } from '../data/navigation';
 import { cvHref, profile } from '../data/profile';
 import Button from './Button.astro';
 
@@ -10,13 +11,6 @@ interface Props {
 const { home = false } = Astro.props;
 const prefix = home ? '' : '/';
 const logo = `${profile.name?.split(' ')[0] ?? 'Portfolio'}.`;
-
-const links = [
-  { id: 'portfolio', label: 'Portfolio' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'about', label: 'About Me & Expertise' },
-  { id: 'contact', label: 'Contact' },
-];
 ---
 
 <header class="sticky top-0 z-40 bg-bg/90 backdrop-blur-md">

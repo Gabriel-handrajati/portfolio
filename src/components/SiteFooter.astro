@@ -1,0 +1,63 @@
+---
+import { sectionLinks } from '../data/navigation';
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** True on the home page, where section links are in-page anchors. */
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
+const prefix = home ? '' : '/';
+const firstName = profile.name?.split(' ')[0] ?? 'Portfolio';
+const year = new Date().getFullYear();
+// 24 px text with a 44 px hit area that does not change the layout.
+const hit = 'inline-flex items-center py-2.5 -my-2.5';
+// Icon boxes match Figma (20 px icon, 8 px from the top-left) inside a 44 px target.
+const iconBox = 'inline-flex size-11 pt-2 pl-2 text-ink-muted';
+---
+
+<footer class="bg-surface-1">
+  <div class="container-page flex flex-col gap-6 py-8 xl:flex-row xl:items-center xl:justify-between">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <a href={home ? '#atas' : '/'} class:list={[hit, 'font-display text-h4 font-bold text-ink']}>{firstName}.</a>
+      <p class="font-mono text-label-sm font-medium text-ink-muted">© {year} {firstName}. All rights reserved.</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-3" role="list">
+        {sectionLinks.map((link) => (
+          <li class="flex">
+            <a href={`${prefix}#${link.id}`} class:list={[hit, 'text-body-sm text-ink-muted hover:text-ink hover:underline underline-offset-4']}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <ul class="flex items-center gap-2" role="list" aria-label="Social links">
+        {profile.socials.map((social) => (
+          <li class="flex">
+            {social.href ? (
+              <a href={social.href} class:list={[iconBox, 'hover:text-ink']}>
+                <Icon name={social.icon} size={20} label={social.label} />
+              </a>
+            ) : (
+              <button type="button" aria-disabled="true" class={iconBox}>
+                <Icon name={social.icon} size={20} />
+                <span class="sr-only">{social.label} (link coming soon)</span>
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+      <a href="#atas" class:list={[hit, 'gap-1.5 pl-2 font-mono text-label font-medium text-ink hover:underline underline-offset-4']}>
+        Back to top
+        <Icon name="arrow-up" size={16} class="shrink-0" />
+      </a>
+    </div>
+  </div>
+</footer>

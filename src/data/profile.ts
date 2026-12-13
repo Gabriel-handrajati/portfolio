@@ -37,9 +37,17 @@ interface Profile {
     stack: string[];
   }[];
   cv?: string;
+  contact: {
+    /** Heading, one entry per line as in Figma. */
+    title: string[];
+    intro: string;
+    /** Shown in place of the address while `email` is empty. */
+    emailPlaceholder: string;
+  };
+  /** Real address. Leave empty until available: the Contact button stays a placeholder. */
   email?: string;
-  github?: string;
-  linkedin?: string;
+  /** Social links. Without `href` they render as placeholders, never as dead links. */
+  socials: { label: string; icon: IconName; href?: string }[];
 }
 
 export const profile: Profile = {
@@ -155,6 +163,18 @@ export const profile: Profile = {
     },
   ],
   cv: '/cv.pdf',
+  contact: {
+    title: ["Let's Build Something", 'Meaningful Together.'],
+    intro:
+      "I'm always open to discussing new engineering challenges, product collaborations, or technical leadership opportunities.",
+    // PLACEHOLDER: address from Figma (.example domain, not deliverable). Set `email` above to enable it.
+    emailPlaceholder: 'hello@andre-dev.example',
+  },
+  // PLACEHOLDER: add the real profile URLs as `href`.
+  socials: [
+    { label: 'GitHub', icon: 'code' },
+    { label: 'LinkedIn', icon: 'work' },
+  ],
 };
 
 /** CV link, only when the file exists in public/ at build time. Avoids a 404 link. */

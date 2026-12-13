@@ -8,9 +8,10 @@ import Icon, { type IconName } from './Icon.astro';
  * - secondary: white with border, radius 8 (Hero "Get in Touch")
  * - ink:       solid ink pill (Nav "Download CV")
  * - text:      text link with trailing icon (Projects "GitHub Repository")
+ * Sizes: md, lg (Hero), xl (Contact: 18 px text, 20 px icon).
  */
 type Variant = 'primary' | 'secondary' | 'ink' | 'text';
-type Size = 'md' | 'lg';
+type Size = 'md' | 'lg' | 'xl';
 
 type Props = (HTMLAttributes<'a'> | HTMLAttributes<'button'>) & {
   variant?: Variant;
@@ -33,6 +34,7 @@ const variants: Record<Variant, string> = {
 const sizes: Record<Size, string> = {
   md: 'px-5 py-2.5',
   lg: 'px-7 py-3.5',
+  xl: 'px-8 py-4',
 };
 ---
 
@@ -40,10 +42,11 @@ const sizes: Record<Size, string> = {
   href={href}
   type={buttonType}
   class:list={[
-    'inline-flex min-h-11 items-center justify-center whitespace-nowrap font-sans text-button font-semibold',
+    'inline-flex min-h-11 items-center justify-center whitespace-nowrap font-sans font-semibold',
+    size === 'xl' ? 'text-body-lg/6.5' : 'text-button',
     'transition-colors duration-150 active:translate-y-px',
     'disabled:pointer-events-none disabled:opacity-50',
-    variant !== 'text' && ['gap-2', sizes[size]],
+    variant !== 'text' && [size === 'xl' ? 'gap-3' : 'gap-2', sizes[size]],
     variant === 'primary' && size === 'lg' && 'shadow-sm',
     variants[variant],
     className,
@@ -51,5 +54,5 @@ const sizes: Record<Size, string> = {
   {...rest}
 >
   <slot />
-  {icon && <Icon name={icon} class="shrink-0" />}
+  {icon && <Icon name={icon} size={size === 'xl' ? 20 : 18} class="shrink-0" />}
 </Tag>

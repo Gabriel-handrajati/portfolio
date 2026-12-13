@@ -1,0 +1,63 @@
+---
+import { profile } from '../data/profile';
+import Button from './Button.astro';
+
+const { contact, email, socials } = profile;
+// 24 px text with a 44 px hit area that does not change the layout.
+const hit = 'inline-flex items-center py-2.5 -my-2.5';
+---
+
+<section
+  id="contact"
+  class="section-y bg-contact [&_:focus-visible]:outline-accent-softer"
+  aria-labelledby="contact-title"
+>
+  <div class="container-page grid gap-12 lg:grid-cols-12">
+    <div class="flex flex-col gap-6 self-end lg:col-span-8">
+      <p class="font-mono text-label font-medium text-accent-muted">04 / CONTACT</p>
+      <h2 id="contact-title" class="text-h1 text-white">
+        {contact.title.map((line) => <span class="block">{line}</span>)}
+      </h2>
+      <p class="max-w-2xl text-body-lg text-accent-softer">{contact.intro}</p>
+    </div>
+
+    <div class="flex flex-col items-start gap-6 self-end lg:col-span-4 lg:items-end">
+      {email ? (
+        <Button href={`mailto:${email}`} size="xl" icon="arrow-up-right">Contact</Button>
+      ) : (
+        // TODO: set profile.email to turn this into a mailto link.
+        <Button size="xl" icon="arrow-up-right" aria-disabled="true">
+          Contact<span class="sr-only"> (email coming soon)</span>
+        </Button>
+      )}
+
+      <div class="flex flex-col items-start gap-2 lg:items-end">
+        {email ? (
+          <a href={`mailto:${email}`} class:list={[hit, 'font-mono text-label font-medium text-accent-muted hover:text-white hover:underline underline-offset-4']}>
+            {email}
+          </a>
+        ) : (
+          <p class="font-mono text-label font-medium text-accent-muted">
+            <span aria-hidden="true">{contact.emailPlaceholder}</span>
+            <span class="sr-only">Email address coming soon</span>
+          </p>
+        )}
+        <ul class="flex items-center gap-5 pt-1" role="list" aria-label="Social links">
+          {socials.map((social) => (
+            <li class="flex">
+              {social.href ? (
+                <a href={social.href} class:list={[hit, 'text-body-sm text-accent-softer hover:text-white hover:underline underline-offset-4']}>
+                  {social.label}
+                </a>
+              ) : (
+                <button type="button" aria-disabled="true" class:list={[hit, 'text-body-sm text-accent-softer']}>
+                  {social.label}<span class="sr-only"> (link coming soon)</span>
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

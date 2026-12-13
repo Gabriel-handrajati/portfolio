@@ -18,7 +18,8 @@ Tahapan implementasi website portfolio sesuai [DESIGN.md](DESIGN.md). Kerjakan b
 | 3. Selected Projects | Selesai | `ProjectCard.astro`, `ProjectList.astro`, 3 proyek di `src/content/projects/`. Konten masih placeholder dari Figma, link proyek masih placeholder |
 | 4. Work Experience | Selesai | `ExperienceItem.astro`, data di `profile.experience`. Isi masih placeholder dari Figma (peran, perusahaan, periode) sampai diganti data asli |
 | 5. About Me & Expertise | Selesai | `AboutSection.astro`, `Card.astro`, `AboutText.astro`, data di `profile.about` dan `profile.expertise`. Isi dan foto masih placeholder dari Figma (foto bukan pemilik) |
-| 6–8 | Belum | |
+| 6. Contact & 7. Footer | Selesai | Dikerjakan bersama atas permintaan pemilik. `ContactSection.astro`, `SiteFooter.astro`, data di `profile.contact`, `profile.email`, `profile.socials`, link section di `src/data/navigation.ts`. Email, tombol Contact, dan link sosial masih placeholder tanpa link 404 |
+| 8 | Belum | |
 
 ## Pertanyaan terbuka
 
@@ -98,13 +99,13 @@ Acceptance criteria:
 ## Fase 6: Contact (`19:364`)
 
 - Latar `#000964`. Semua teks di atasnya lolos kontras AA.
-- Tombol mengarah ke tujuan nyata (`mailto:` atau link). Jika data kontak belum ada, sembunyikan tombolnya.
+- Tombol mengarah ke tujuan nyata (`mailto:` atau link). ~~Jika data kontak belum ada, sembunyikan tombolnya.~~ Diubah atas keputusan pemilik: tombol tetap tampil sebagai placeholder (`aria-disabled`, tanpa link 404) sampai data diisi.
 
 ## Fase 7: Footer (`19:387`)
 
 - Ikon GitHub dan LinkedIn punya nama aksesibel (`aria-label`).
 - "Back to top" mengarah ke `#atas`.
-- Link sosial hanya tampil jika URL-nya ada di `profile`.
+- ~~Link sosial hanya tampil jika URL-nya ada di `profile`.~~ Diubah atas keputusan pemilik: link sosial tetap tampil sebagai placeholder sampai URL diisi di `profile.socials`.
 
 ## Fase 8: Finalisasi
 
