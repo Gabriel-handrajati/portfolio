@@ -1,8 +1,9 @@
 ---
 import Button from '../components/Button.astro';
+import Hero from '../components/Hero.astro';
 import ProjectList from '../components/ProjectList.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import { profile } from '../data/profile';
+import { cvHref, profile } from '../data/profile';
 import { getProjects, homeProjectLimit } from '../data/projects';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
@@ -13,18 +14,10 @@ const textLink = 'inline-flex min-h-11 items-center font-semibold text-accent un
 ---
 
 <SiteLayout title={title} description={profile.intro} home>
-  <section class="section-y grid gap-6" aria-labelledby="judul">
-    <h1 id="judul" class="text-h1 text-ink">
-      {profile.name ?? <>Portofolio {profile.role}</>}
-    </h1>
-    <div class="grid max-w-xl gap-2">
-      {profile.name && <p class="font-semibold">{profile.role}</p>}
-      <p class="text-body-lg text-ink-muted">{profile.intro}</p>
-      <Button href="#proyek" size="lg" icon="arrow-down" class="mt-4 justify-self-start">Lihat proyek</Button>
-    </div>
-  </section>
+  <Hero />
 
-  <section id="proyek" class="section-y grid gap-12 border-t border-border/40" aria-labelledby="judul-proyek">
+  <div class="container-page">
+  <section id="portfolio" class="section-y grid gap-12 border-t border-border/40" aria-labelledby="judul-proyek">
     <SectionHeader
       title="Proyek"
       titleId="judul-proyek"
@@ -36,7 +29,7 @@ const textLink = 'inline-flex min-h-11 items-center font-semibold text-accent un
     )}
   </section>
 
-  <section id="pengalaman" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-pengalaman">
+  <section id="experience" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-pengalaman">
     <SectionHeader title="Pengalaman" titleId="judul-pengalaman" />
     <div class="max-w-2xl">
       {profile.experience.length > 0 ? (
@@ -52,11 +45,11 @@ const textLink = 'inline-flex min-h-11 items-center font-semibold text-accent un
       ) : (
         <p class="text-ink-muted">Riwayat pengalaman belum dipublikasikan.</p>
       )}
-      {profile.cv && <a class={textLink} href={profile.cv} download>Unduh CV</a>}
+      {cvHref && <a class={textLink} href={cvHref} download>Unduh CV</a>}
     </div>
   </section>
 
-  <section id="tentang" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-tentang">
+  <section id="about" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-tentang">
     <SectionHeader title="Tentang" titleId="judul-tentang" />
     <div class="max-w-2xl">
       <p>{profile.about}</p>
@@ -71,7 +64,7 @@ const textLink = 'inline-flex min-h-11 items-center font-semibold text-accent un
     </div>
   </section>
 
-  <section id="kontak" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-kontak">
+  <section id="contact" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-kontak">
     <SectionHeader title="Kontak" titleId="judul-kontak" />
     <div class="max-w-2xl">
       {profile.email || profile.github || profile.linkedin ? (
@@ -85,4 +78,5 @@ const textLink = 'inline-flex min-h-11 items-center font-semibold text-accent un
       )}
     </div>
   </section>
+  </div>
 </SiteLayout>

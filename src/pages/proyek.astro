@@ -9,14 +9,16 @@ const title = `Semua proyek | ${profile.name ?? 'Portofolio'}`;
 ---
 
 <SiteLayout title={title} description="Katalog proyek dan teknologi yang digunakan.">
+  <div class="container-page">
   <div class="section-y grid justify-items-start gap-4">
     <a
       class="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 hover:decoration-2"
-      href="/#proyek"
+      href="/#portfolio"
     >
       Kembali ke proyek di beranda
     </a>
     <h1 class="text-h1 text-ink">Semua proyek</h1>
   </div>
   <ProjectList projects={projects} heading="h2" />
+  </div>
 </SiteLayout>

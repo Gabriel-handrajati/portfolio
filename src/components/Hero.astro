@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/profile.png';
+import { profile } from '../data/profile';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+
+// Badge positions from Figma (node 19:44), relative to the 440 x 470 portrait box.
+// Same order as profile.highlights. Applied from 768 px; below that badges sit in a row under the portrait.
+const badgePositions = [
+  'md:left-[-24px] md:top-[48px]',
+  'md:left-[281px] md:top-[92px]',
+  'md:left-[-88px] md:top-[210px]',
+  'md:right-[-32px] md:top-[235px]',
+  'md:right-[-39px] md:top-[357px]',
+  'md:left-[-16px] md:top-[404px]',
+];
+---
+
+<section aria-labelledby="hero-title" class="relative overflow-hidden bg-surface-3">
+  <p
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-6 text-center font-display text-display font-bold whitespace-nowrap text-ink/4 select-none md:top-10"
+  >
+    DEVELOPER
+  </p>
+
+  <div class="container-page relative grid gap-12 pt-10 pb-16 md:pt-12 md:pb-24 lg:pt-16 lg:pb-32 xl:grid-cols-2 xl:grid-rows-[470px] xl:items-center">
+    <div class="flex flex-col items-start gap-6">
+      <p class="inline-flex items-center gap-2.5 rounded-full border border-border/40 bg-white/80 px-4 py-1.5 font-mono text-label font-medium text-ink-muted backdrop-blur-xs">
+        <span aria-hidden="true" class="size-2 rounded-full bg-accent-fill"></span>
+        Hey, I'm {profile.name}
+      </p>
+
+      <h1 id="hero-title" class="text-h1 text-ink">
+        {profile.headline.map((line) => <span class="block">{line}</span>)}
+      </h1>
+
+      <p class="max-w-xl text-body-lg text-ink-muted">{profile.intro}</p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-2">
+        <Button href="#portfolio" size="lg" icon="arrow-down">Explore My Work</Button>
+        <Button href="#contact" variant="secondary" size="lg">Get in Touch</Button>
+      </div>
+    </div>
+
+    <div class="flex justify-center xl:h-[470px] xl:items-end">
+      <div class="relative flex w-full max-w-[440px] flex-col items-center">
+        <div class="flex aspect-[390/470] w-full max-w-[390px] items-end justify-center overflow-hidden rounded-t-full bg-linear-to-b from-accent-fill to-contact shadow-md">
+          <Image
+            src={portrait}
+            alt={`Portrait of ${profile.name}`}
+            widths={[287, 472]}
+            sizes="(min-width: 390px) 287px, 74vw"
+            loading="eager"
+            fetchpriority="high"
+            class="block h-auto w-[73.6%]"
+          />
+        </div>
+
+        <ul aria-label="Focus areas" class="mt-6 flex flex-wrap justify-center gap-2 md:mt-0" role="list">
+          {profile.highlights.map(({ label, icon }, index) => (
+            <li
+              class:list={[
+                'inline-flex items-center gap-2 rounded-full border border-border/30 bg-white px-4 py-2',
+                'font-mono text-label-sm font-medium whitespace-nowrap text-ink shadow-sm md:absolute',
+                badgePositions[index],
+              ]}
+            >
+              <Icon name={icon} size={16} class="shrink-0 text-accent" />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

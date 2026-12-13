@@ -7,7 +7,14 @@ const icons = import.meta.glob<{ default: (props: Record<string, unknown>) => un
   { eager: true },
 );
 
-export type IconName = 'arrow-down' | 'arrow-right' | 'arrow-up-right' | 'download';
+export type IconName =
+  | 'arrow-down'
+  | 'arrow-right'
+  | 'arrow-up-right'
+  | 'cloud'
+  | 'download'
+  | 'layers'
+  | 'tools';
 
 interface Props extends Omit<HTMLAttributes<'svg'>, 'width' | 'height'> {
   name: IconName;

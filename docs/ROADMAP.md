@@ -8,11 +8,20 @@ Tahapan implementasi website portfolio sesuai [DESIGN.md](DESIGN.md). Kerjakan b
 - Sudah ada: `SiteLayout.astro`, `ProjectList.astro`, content collection `projects` (masih kosong), data `src/data/profile.ts`, halaman `/` dan `/proyek`.
 - Styling saat ini (IBM Plex Sans, palet krem dan merah bata) **tidak sesuai Figma** dan akan diganti di Fase 0.
 
+## Progress
+
+| Fase | Status | Catatan |
+|---|---|---|
+| 0. Fondasi | Selesai | Token, font, `Button`, `Tag`, `SectionHeader`, `Icon` |
+| 1. Navigation bar | Selesai | `SiteNav.astro`. "Download CV" masih placeholder sampai `public/cv.pdf` ditambahkan |
+| 2. Hero | Selesai | `Hero.astro`. Konten dan badge di `profile.ts`, foto di `src/assets/profile.png` |
+| 3–8 | Belum | |
+
 ## Pertanyaan terbuka
 
 Jawab sebelum fase yang terkait dimulai.
 
-1. Bahasa konten: copy Figma berbahasa Inggris, sedangkan situs saat ini `lang="id"`. Pakai bahasa yang mana?
+1. ~~Bahasa konten~~ Dijawab: bahasa Inggris, `lang="en"`. Copy berbahasa Indonesia yang tersisa di section lain diganti saat fase section itu dikerjakan.
 2. Halaman `/proyek` (arsip semua proyek) tidak ada di Figma. Dipertahankan atau dihapus?
 3. Isi nyata (proyek, pengalaman, pendidikan, kontak): pakai copy Figma atau data asli pemilik? Copy Figma hanya dipakai sebagai placeholder jika disetujui.
 
@@ -52,7 +61,7 @@ Acceptance criteria:
 - Logo, 4 link, dan CTA sesuai Figma.
 - Setiap link menuju section yang ada. Tidak ada link mati.
 - Di layar kecil: pola navigasi ditentukan dan dicatat di DESIGN.md. Jika memakai menu toggle: `aria-expanded`, tutup dengan Escape, dan fokus kembali ke tombol pemicu.
-- Skip link "Langsung ke konten" tetap ada.
+- Skip link tetap ada (karena konten berbahasa Inggris, teksnya "Skip to content").
 
 ## Fase 2: Hero (`19:22`)
 

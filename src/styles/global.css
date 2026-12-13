@@ -106,6 +106,8 @@
     font-family: var(--font-sans);
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
+    /* Keeps anchored sections clear of the 76 px sticky nav. */
+    scroll-padding-top: 5rem;
   }
 
   body {

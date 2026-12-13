@@ -1,0 +1,110 @@
+---
+import { cvHref, profile } from '../data/profile';
+import Button from './Button.astro';
+
+interface Props {
+  /** True on the home page, where section links are in-page anchors. */
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
+const prefix = home ? '' : '/';
+const logo = `${profile.name?.split(' ')[0] ?? 'Portfolio'}.`;
+
+const links = [
+  { id: 'portfolio', label: 'Portfolio' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'about', label: 'About Me & Expertise' },
+  { id: 'contact', label: 'Contact' },
+];
+---
+
+<header class="sticky top-0 z-40 bg-bg/90 backdrop-blur-md">
+  <nav aria-label="Main" class="container-page flex flex-wrap items-center justify-between py-4">
+    <a
+      href={home ? '#atas' : '/'}
+      class="inline-flex min-h-11 items-center font-display text-logo font-bold text-ink"
+    >
+      {logo}
+    </a>
+
+    <button
+      id="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm border border-border/40 px-4 text-body-sm font-medium text-ink hover:bg-surface-1 active:translate-y-px lg:hidden"
+    >
+      Menu
+    </button>
+
+    <div
+      id="nav-menu"
+      class="flex basis-full flex-col items-start gap-4 pt-4 pb-2 lg:basis-auto lg:flex-row lg:items-center lg:gap-8 lg:p-0"
+    >
+      <ul class="flex w-full flex-col lg:w-auto lg:flex-row lg:gap-8" role="list">
+        {links.map(({ id, label }) => (
+          <li>
+            <a
+              href={`${prefix}#${id}`}
+              class="inline-flex min-h-11 items-center text-body-sm font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {cvHref ? (
+        <Button href={cvHref} variant="ink" icon="download" download>Download CV</Button>
+      ) : (
+        // TODO: CV placeholder by owner decision. Becomes a download link once public/cv.pdf exists.
+        <Button variant="ink" icon="download" aria-disabled="true">
+          Download CV<span class="sr-only"> (CV coming soon)</span>
+        </Button>
+      )}
+    </div>
+  </nav>
+</header>
+
+<style>
+  /* Collapse the menu below 1024 px only when JS can reopen it. */
+  @media (width < 64rem) {
+    :global(.js) #nav-menu:not([data-open]) {
+      display: none;
+    }
+  }
+
+  :global(html:not(.js)) #nav-toggle {
+    display: none;
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('nav-menu');
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Close' : 'Menu';
+      menu.toggleAttribute('data-open', open);
+    };
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    matchMedia('(width >= 64rem)').addEventListener('change', () => setOpen(false));
+  }
+</script>
