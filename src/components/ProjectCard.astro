@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Button from './Button.astro';
+import Tag from './Tag.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  /** 1-based position, shown as "01", "02", ... */
+  number: number;
+  /** Side of the mockup from 1024 px. Below that the mockup is always on top. */
+  imagePosition?: 'left' | 'right';
+  heading?: 'h2' | 'h3';
+}
+
+const { project, number, imagePosition = 'left', heading: Heading = 'h3' } = Astro.props;
+const imageRight = imagePosition === 'right';
+---
+
+<article class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+  <div
+    class:list={[
+      'overflow-hidden rounded-lg border border-border/30 bg-white p-3 shadow-md lg:col-span-7 lg:row-start-1',
+      imageRight ? 'lg:col-start-6' : 'lg:col-start-1',
+    ]}
+  >
+    <Image
+      src={project.visual}
+      alt={project.visualAlt}
+      widths={[400, 512]}
+      sizes="(min-width: 1024px) 663px, 100vw"
+      class="block aspect-[663/400] w-full rounded-sm object-cover"
+    />
+  </div>
+
+  <div
+    class:list={[
+      'flex flex-col items-start gap-5 lg:col-span-5 lg:row-start-1',
+      imageRight ? 'lg:col-start-1' : 'lg:col-start-8',
+    ]}
+  >
+    <p class="flex items-center gap-3">
+      <span class="font-mono text-label font-medium text-accent">{String(number).padStart(2, '0')}</span>
+      <span aria-hidden="true" class="h-px w-8 bg-border"></span>
+      <span class="font-mono text-label-sm font-medium text-ink-muted">{project.category}</span>
+    </p>
+
+    <Heading class="text-h3 text-ink">{project.title}</Heading>
+
+    <p class="text-body-sm text-ink-muted">{project.summary}</p>
+
+    <ul class="flex flex-wrap gap-2 pt-1" role="list" aria-label="Tech stack">
+      {project.stack.map((item) => <Tag as="li">{item}</Tag>)}
+    </ul>
+
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3">
+      {project.demo ? (
+        <Button href={project.demo} icon="arrow-up-right">
+          View Project<span class="sr-only">: {project.title}</span>
+        </Button>
+      ) : (
+        // TODO: placeholder by owner decision. Becomes a link once `demo` is set in the project file.
+        <Button icon="arrow-up-right" aria-disabled="true">
+          View Project<span class="sr-only">: {project.title} (link coming soon)</span>
+        </Button>
+      )}
+      {project.github ? (
+        <Button href={project.github} variant="text" icon="arrow-right">
+          GitHub Repository<span class="sr-only">: {project.title}</span>
+        </Button>
+      ) : (
+        // TODO: placeholder by owner decision. Becomes a link once `github` is set in the project file.
+        <Button variant="text" icon="arrow-right" aria-disabled="true">
+          GitHub Repository<span class="sr-only">: {project.title} (link coming soon)</span>
+        </Button>
+      )}
+    </div>
+  </div>
+</article>

@@ -16,18 +16,22 @@ const textLink = 'inline-flex min-h-11 items-center font-semibold text-accent un
 <SiteLayout title={title} description={profile.intro} home>
   <Hero />
 
-  <div class="container-page">
-  <section id="portfolio" class="section-y grid gap-12 border-t border-border/40" aria-labelledby="judul-proyek">
-    <SectionHeader
-      title="Proyek"
-      titleId="judul-proyek"
-      description="Proyek pribadi dan teknologi yang digunakan."
-    />
-    <ProjectList projects={projects.slice(0, homeProjectLimit)} />
-    {showArchive && (
-      <Button href="/proyek" class="justify-self-start">Lihat proyek lainnya</Button>
-    )}
+  <section id="portfolio" class="section-y bg-gray" aria-labelledby="portfolio-title">
+    <div class="container-page flex flex-col gap-12 lg:gap-16">
+      <SectionHeader
+        label="01 / WORK"
+        title="Selected Projects"
+        titleId="portfolio-title"
+        description="A curated collection of full-stack applications, developer tools, and design systems engineered for performance and clarity."
+      />
+      <ProjectList projects={projects.slice(0, homeProjectLimit)} />
+      {showArchive && (
+        <Button href="/proyek" variant="secondary" class="self-start">View all projects</Button>
+      )}
+    </div>
   </section>
+
+  <div class="container-page">
 
   <section id="experience" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-pengalaman">
     <SectionHeader title="Pengalaman" titleId="judul-pengalaman" />

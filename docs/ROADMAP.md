@@ -5,7 +5,7 @@ Tahapan implementasi website portfolio sesuai [DESIGN.md](DESIGN.md). Kerjakan b
 ## Kondisi awal
 
 - Stack: Astro 7, Tailwind CSS 4 (`@tailwindcss/vite`), TypeScript strict.
-- Sudah ada: `SiteLayout.astro`, `ProjectList.astro`, content collection `projects` (masih kosong), data `src/data/profile.ts`, halaman `/` dan `/proyek`.
+- Sudah ada: `SiteLayout.astro`, `ProjectList.astro`, content collection `projects` (kosong saat awal), data `src/data/profile.ts`, halaman `/` dan `/proyek`.
 - Styling saat ini (IBM Plex Sans, palet krem dan merah bata) **tidak sesuai Figma** dan akan diganti di Fase 0.
 
 ## Progress
@@ -15,7 +15,8 @@ Tahapan implementasi website portfolio sesuai [DESIGN.md](DESIGN.md). Kerjakan b
 | 0. Fondasi | Selesai | Token, font, `Button`, `Tag`, `SectionHeader`, `Icon` |
 | 1. Navigation bar | Selesai | `SiteNav.astro`. "Download CV" masih placeholder sampai `public/cv.pdf` ditambahkan |
 | 2. Hero | Selesai | `Hero.astro`. Konten dan badge di `profile.ts`, foto di `src/assets/profile.png` |
-| 3–8 | Belum | |
+| 3. Selected Projects | Selesai | `ProjectCard.astro`, `ProjectList.astro`, 3 proyek di `src/content/projects/`. Konten masih placeholder dari Figma, link proyek masih placeholder |
+| 4–8 | Belum | |
 
 ## Pertanyaan terbuka
 
