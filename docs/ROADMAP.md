@@ -19,6 +19,7 @@ Tahapan implementasi website portfolio sesuai [DESIGN.md](DESIGN.md). Kerjakan b
 | 4. Work Experience | Selesai | `ExperienceItem.astro`, data di `profile.experience`. Isi masih placeholder dari Figma (peran, perusahaan, periode) sampai diganti data asli |
 | 5. About Me & Expertise | Selesai | `AboutSection.astro`, `Card.astro`, `AboutText.astro`, data di `profile.about` dan `profile.expertise`. Isi dan foto masih placeholder dari Figma (foto bukan pemilik) |
 | 6. Contact & 7. Footer | Selesai | Dikerjakan bersama atas permintaan pemilik. `ContactSection.astro`, `SiteFooter.astro`, data di `profile.contact`, `profile.email`, `profile.socials`, link section di `src/data/navigation.ts`. Email, tombol Contact, dan link sosial masih placeholder tanpa link 404 |
+| Animasi | Selesai | Di luar Figma, ditambahkan atas permintaan pemilik. Scroll reveal dan stagger lewat `data-reveal`, detail di DESIGN.md bagian "Animasi". Smooth scroll native dengan `scroll-padding-top` 80 px |
 | 8 | Belum | |
 
 ## Pertanyaan terbuka
@@ -117,4 +118,4 @@ Acceptance criteria:
 ## Di luar cakupan
 
 - Dark mode, CMS, blog, form kontak dengan backend, dan multi-bahasa. Semuanya tidak ada di Figma.
-- Animasi yang tidak ada di Figma.
+- Animasi yang tidak ada di Figma, kecuali scroll reveal dan smooth scroll yang sudah disetujui pemilik (lihat DESIGN.md bagian "Animasi").

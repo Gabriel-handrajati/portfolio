@@ -13,7 +13,7 @@ const prefix = home ? '' : '/';
 const logo = `${profile.name?.split(' ')[0] ?? 'Portfolio'}.`;
 ---
 
-<header class="sticky top-0 z-40 bg-bg/90 backdrop-blur-md">
+<header data-reveal="down" class="sticky top-0 z-40 bg-bg/90 backdrop-blur-md">
   <nav aria-label="Main" class="container-page flex flex-wrap items-center justify-between py-4">
     <a
       href={home ? '#atas' : '/'}

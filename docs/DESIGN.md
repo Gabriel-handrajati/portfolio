@@ -154,6 +154,35 @@ Figma hanya berisi desktop 1280 px. Catat setiap keputusan mobile/tablet di sini
 - Email, tombol Contact, dan link sosial: atas keputusan pemilik tetap tampil seperti Figma walau data asli belum ada, dengan mekanisme yang sama seperti "Download CV". Tanpa `profile.email`, tombol Contact menjadi `<button aria-disabled="true">` (teks tersembunyi "email coming soon") dan alamat Figma `hello@andre-dev.example` tampil sebagai teks biasa (disembunyikan dari pembaca layar, diganti "Email address coming soon"). Tanpa `href`, GitHub dan LinkedIn menjadi tombol `aria-disabled` dengan teks tersembunyi "(link coming soon)". Begitu data diisi, semuanya otomatis menjadi link (`mailto:` atau URL).
 - Font: hanya subset latin yang dimuat (konten berbahasa Indonesia/Inggris). Inter 400 dan Space Grotesk 700 di-preload. Fallback Arial memakai `size-adjust` buatan Astro agar layout tidak bergeser saat font dimuat.
 
+## Animasi
+
+Figma tidak berisi animasi. Scroll reveal dan stagger ditambahkan atas keputusan pemilik. Tujuannya mengarahkan perhatian ke konten saat masuk layar, dan tiap elemen hanya beranimasi sekali per page load.
+
+- **Sistem:** atribut `data-reveal` pada elemen. CSS ada di `src/styles/global.css` (layer `components`), skrip Intersection Observer inline ada di `SiteLayout.astro`. Tanpa dependency.
+- **Varian:**
+  - `up`: fade + naik 20 px.
+  - `down`: fade + turun 20 px, dipakai untuk Navbar.
+  - `fade`: hanya opacity.
+  - `scale`: fade + scale 0.96 → 1.
+- **Nilai:** durasi 600 ms, easing `cubic-bezier(0.22, 1, 0.36, 1)`, stagger 100 ms. Elemen terungkap saat bagian atasnya melewati 40 px dari bawah viewport.
+- **Stagger:** elemen yang masuk viewport dalam batch yang sama diberi jeda 100 ms berurutan. Urutan dihitung per `[data-reveal-group]` terdekat (dipakai di Contact), atau per parent langsung. Elemen yang masuk sendiri tidak diberi jeda.
+- **Penerapan:**
+  - Navbar: `down`.
+  - Hero: greeting, H1, deskripsi, dan CTA memakai `up` dengan stagger. Portrait memakai `scale`. Badge memakai `fade` dengan stagger, tanpa translate, agar posisi absolutnya tidak berubah.
+  - `SectionHeader` (semua section): `up`.
+  - `ProjectCard`: mockup memakai `fade`, lalu lima blok teks dan tombol memakai `up` dengan stagger.
+  - Experience: tiap `ExperienceItem` memakai `up`.
+  - About: tiga kartu bento dan kartu keahlian memakai `up`.
+  - Contact: label, judul, deskripsi, dan kolom tombol memakai `up` dalam satu grup.
+  - Footer: `fade`.
+- **Aturan:**
+  - Hanya `opacity`, `translate`, dan `scale`, sehingga tidak ada layout shift (CLS terukur 0 di 360, 768, dan 1280 px).
+  - `data-reveal` tidak dipasang bersarang dan tidak dipasang pada elemen yang sudah punya transform sendiri. Tombol (`active:translate-y-px`) tidak diberi reveal langsung; yang diberi reveal adalah pembungkusnya.
+- **Fallback:**
+  - Konten hanya disembunyikan jika `html.reveal` aktif. Kelas ini ditambahkan skrip inline di `<head>` jika JS berjalan, `IntersectionObserver` tersedia, dan pengguna tidak memilih `prefers-reduced-motion: reduce`.
+  - Tanpa JS atau dengan reduced motion, semua konten langsung tampil. Jika skrip observer gagal, kelas `reveal` dilepas.
+- **Hero:** stagger teks Hero selesai sekitar 900 ms setelah load (jeda maksimum 300 ms + durasi 600 ms).
+
 ## Catatan antislop
 
 Beberapa pola di desain biasanya dianggap "AI slop": grid kartu dengan ukuran bervariasi, pill di banyak tempat, dan Space Grotesk, Inter, serta JetBrains Mono. Semuanya dipertahankan karena berasal dari Figma (source of truth). Yang tetap dijaga:

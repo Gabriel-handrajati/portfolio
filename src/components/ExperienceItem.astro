@@ -10,7 +10,7 @@ interface Props {
 const { item } = Astro.props;
 ---
 
-<li class="grid gap-4 border-t border-border py-10 first:border-t-0 lg:grid-cols-12 lg:gap-12">
+<li data-reveal="up" class="grid gap-4 border-t border-border py-10 first:border-t-0 lg:grid-cols-12 lg:gap-12">
   <div class="flex flex-col gap-1 lg:col-span-4">
     <p class="font-mono text-label font-medium text-accent">
       <time datetime={item.start}>{item.start}</time>{' – '}{item.end ? <time datetime={item.end}>{item.end}</time> : 'Present'}

@@ -27,18 +27,18 @@ const badgePositions = [
 
   <div class="container-page relative grid gap-12 pt-10 pb-16 md:pt-12 md:pb-24 lg:pt-16 lg:pb-32 xl:grid-cols-2 xl:grid-rows-[470px] xl:items-center">
     <div class="flex flex-col items-start gap-6">
-      <p class="inline-flex items-center gap-2.5 rounded-full border border-border/40 bg-white/80 px-4 py-1.5 font-mono text-label font-medium text-ink-muted backdrop-blur-xs">
+      <p data-reveal="up" class="inline-flex items-center gap-2.5 rounded-full border border-border/40 bg-white/80 px-4 py-1.5 font-mono text-label font-medium text-ink-muted backdrop-blur-xs">
         <span aria-hidden="true" class="size-2 rounded-full bg-accent-fill"></span>
         Hey, I'm {profile.name}
       </p>
 
-      <h1 id="hero-title" class="text-h1 text-ink">
+      <h1 data-reveal="up" id="hero-title" class="text-h1 text-ink">
         {profile.headline.map((line) => <span class="block">{line}</span>)}
       </h1>
 
-      <p class="max-w-xl text-body-lg text-ink-muted">{profile.intro}</p>
+      <p data-reveal="up" class="max-w-xl text-body-lg text-ink-muted">{profile.intro}</p>
 
-      <div class="flex flex-wrap items-center gap-4 pt-2">
+      <div data-reveal="up" class="flex flex-wrap items-center gap-4 pt-2">
         <Button href="#portfolio" size="lg" icon="arrow-down">Explore My Work</Button>
         <Button href="#contact" variant="secondary" size="lg">Get in Touch</Button>
       </div>
@@ -46,7 +46,7 @@ const badgePositions = [
 
     <div class="flex justify-center xl:h-[470px] xl:items-end">
       <div class="relative flex w-full max-w-[440px] flex-col items-center">
-        <div class="flex aspect-[390/470] w-full max-w-[390px] items-end justify-center overflow-hidden rounded-t-full bg-linear-to-b from-accent-fill to-contact shadow-md">
+        <div data-reveal="scale" class="flex aspect-[390/470] w-full max-w-[390px] items-end justify-center overflow-hidden rounded-t-full bg-linear-to-b from-accent-fill to-contact shadow-md">
           <Image
             src={portrait}
             alt={`Portrait of ${profile.name}`}
@@ -61,6 +61,7 @@ const badgePositions = [
         <ul aria-label="Focus areas" class="mt-6 flex flex-wrap justify-center gap-2 md:mt-0" role="list">
           {profile.highlights.map(({ label, icon }, index) => (
             <li
+              data-reveal="fade"
               class:list={[
                 'inline-flex items-center gap-2 rounded-full border border-border/30 bg-white px-4 py-2',
                 'font-mono text-label-sm font-medium whitespace-nowrap text-ink shadow-sm md:absolute',

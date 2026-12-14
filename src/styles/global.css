@@ -177,4 +177,42 @@
   .skip-link:focus {
     transform: none;
   }
+
+  /*
+   * Scroll reveal (owner decision, see DESIGN.md "Animasi").
+   * Content is hidden only while html.reveal is set, which the layout adds
+   * when JS runs, IntersectionObserver exists, and motion is allowed.
+   * Uses the individual `translate`/`scale` properties on elements that
+   * carry no transform of their own, and reveal elements are never nested.
+   */
+  [data-reveal] {
+    --reveal-duration: 600ms;
+    --reveal-distance: 20px;
+    --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal [data-reveal] {
+      transition-property: opacity, translate, scale;
+      transition-duration: var(--reveal-duration);
+      transition-timing-function: var(--reveal-ease);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .reveal [data-reveal]:not(.is-revealed) {
+      opacity: 0;
+    }
+
+    .reveal [data-reveal='up']:not(.is-revealed) {
+      translate: 0 var(--reveal-distance);
+    }
+
+    .reveal [data-reveal='down']:not(.is-revealed) {
+      translate: 0 calc(var(--reveal-distance) * -1);
+    }
+
+    .reveal [data-reveal='scale']:not(.is-revealed) {
+      scale: 0.96;
+    }
+  }
 }
