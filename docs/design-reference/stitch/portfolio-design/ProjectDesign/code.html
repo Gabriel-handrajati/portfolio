@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>All Projects — Andre. | Software Engineer</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#bdc2ff",
+            "on-primary-fixed": "#000964",
+            "surface-dim": "#dcd9d9",
+            "surface-tint": "#3045f2",
+            "on-tertiary-fixed-variant": "#43474d",
+            "on-surface": "#1c1b1b",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#314586",
+            "tertiary": "#4f5359",
+            "tertiary-fixed-dim": "#c3c7cd",
+            "inverse-primary": "#bdc2ff",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e5e2e1",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#dce1ff",
+            "on-background": "#1c1b1b",
+            "surface-container-low": "#f6f3f2",
+            "on-surface-variant": "#444656",
+            "secondary": "#475b9c",
+            "error": "#ba1a1a",
+            "surface-container-high": "#ebe7e7",
+            "inverse-surface": "#313030",
+            "tertiary-container": "#676b71",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "primary": "#1e35e7",
+            "on-secondary-fixed-variant": "#2e4383",
+            "on-secondary-fixed": "#00164e",
+            "on-primary-container": "#ecebff",
+            "background": "#fcf9f8",
+            "inverse-on-surface": "#f3f0ef",
+            "on-primary-fixed-variant": "#0021dc",
+            "on-error-container": "#93000a",
+            "surface-container": "#f0edec",
+            "secondary-fixed-dim": "#b5c4ff",
+            "surface-container-highest": "#e5e2e1",
+            "outline": "#757688",
+            "outline-variant": "#c5c5d9",
+            "primary-container": "#4054ff",
+            "on-tertiary-container": "#e9ecf3",
+            "primary-fixed": "#dfe0ff",
+            "error-container": "#ffdad6",
+            "tertiary-fixed": "#dfe2e9",
+            "secondary-container": "#a2b6fe",
+            "surface": "#fcf9f8",
+            "surface-bright": "#fcf9f8",
+            "on-tertiary-fixed": "#181c21"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-lg": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "3.5rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "label-sm": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "label-lg": ["JetBrains Mono"],
+            "title-lg": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg": ["44px", { "lineHeight": "50px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg": ["64px", { "lineHeight": "68px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .bento-card {
+      box-shadow: 0 10px 30px -4px rgba(9, 35, 99, 0.05);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -4px rgba(9, 35, 99, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 w-full bg-surface dark:bg-inverse-surface">
+<nav class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<a class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface tracking-tight" href="#">andre.</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary font-semibold hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#portfolio">Portfolio</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#experience">Experience</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#about">About Me &amp; Expertise</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2 bg-on-surface text-surface font-title-md text-label-lg px-5 py-2.5 rounded-full hover:bg-primary-container hover:text-on-primary transition-colors duration-200 active:scale-95" href="#download-cv">
+<span>Download CV</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</a>
+<button aria-label="Toggle Menu" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-on-surface hover:bg-surface-container transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden bg-surface-container-low px-8 py-4 space-y-3" id="mobile-menu">
+<a class="block text-label-lg font-label-lg text-primary font-semibold py-1" href="#portfolio">Portfolio</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant font-medium py-1" href="#experience">Experience</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant font-medium py-1" href="#about">About Me &amp; Expertise</a>
+<a class="block text-label-lg font-label-lg text-on-surface-variant font-medium py-1" href="#contact">Contact</a>
+</div>
+</header>
+<main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
+<!-- Page Introduction -->
+<section class="mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="max-w-3xl">
+<p class="font-label-lg text-label-lg text-primary tracking-wider mb-3">MY WORK / PROJECT ARCHIVE</p>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mb-5">All Projects.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            A collection of projects I've built, explored, and experimented with across software engineering, AI, and digital product development.
+          </p>
+</div>
+<div class="flex items-center gap-2.5 bg-surface-container-lowest border border-outline-variant/40 px-4 py-2 rounded-full self-start md:self-auto">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-lg text-label-lg text-on-surface" id="project-count">06 Projects</span>
+</div>
+</div>
+</section>
+<!-- Project Categories Filter -->
+<section aria-label="Project Categories" class="mb-10">
+<div class="flex flex-wrap items-center gap-2.5" id="filter-chips">
+<button class="filter-chip active px-4 py-2 rounded-full font-label-lg text-label-lg bg-primary-container text-on-primary transition-all duration-200 active:scale-95" data-filter="all" type="button">
+          All Projects
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:border-primary/40 hover:text-on-surface transition-all duration-200 active:scale-95" data-filter="web-development" type="button">
+          Web Development
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:border-primary/40 hover:text-on-surface transition-all duration-200 active:scale-95" data-filter="ai-automation" type="button">
+          AI &amp; Automation
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:border-primary/40 hover:text-on-surface transition-all duration-200 active:scale-95" data-filter="ui-ux" type="button">
+          UI/UX &amp; Design Systems
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 hover:border-primary/40 hover:text-on-surface transition-all duration-200 active:scale-95" data-filter="developer-tools" type="button">
+          Developer Tools
+        </button>
+</div>
+</section>
+<!-- Project Gallery: 2-Column Bento Grid -->
+<section aria-label="Project Gallery" class="grid grid-cols-1 md:grid-cols-2 gap-gutter" id="project-grid">
+<!-- Card 1: Aetheris Cloud -->
+<article class="project-card bento-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-md sm:p-space-lg flex flex-col justify-between" data-category="web-development developer-tools">
+<div>
+<div class="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-outline-variant/30 bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]" data-alt="A clean, modern light-mode software interface mockup for Aetheris Cloud, a distributed systems and observability platform. The dashboard displays real-time microservice latency graphs, node health matrices, and crisp cobalt blue data visualizations on a pristine white and soft off-white canvas. Minimalist editorial typography and subtle hairline borders create a high-precision engineering aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrWR3Qv49ENdoUb4pEqN3ufEK88Tj1nWvFr_L2at6m7MgtAO1-Jxsx0imKmjQp5bPRWqOR9uqneGXFOph0xfv2-QoNDi4X2sfPulL-oZC70XElOvr0l3lMJOQiueX6fzGaOGhrUDuc_Zb1zmGo5PTfGbl53rkVGvttRHQKTIB8NPpsZADJk7apMXMMVKm6qLIjqKBZKe7CWqYYt2N0Xm9aYijnsAshPtl8jj4lhodv"/>
+</div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-primary">01 / DISTRIBUTED SYSTEMS &amp; OBSERVABILITY</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-2.5">Aetheris Cloud</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5">
+            High-throughput observability platform for distributed microservices, featuring real-time trace ingestion, anomaly detection, and sub-second query execution.
+          </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">TypeScript</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">Go</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">React</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">PostgreSQL</span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between gap-4">
+<a class="group inline-flex items-center gap-1.5 font-title-md text-body-md text-primary hover:text-primary-container transition-colors" href="#">
+<span>View Project</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="code">code</span>
+<span>GitHub Repository</span>
+</a>
+</div>
+</article>
+<!-- Card 2: Lumina Studio -->
+<article class="project-card bento-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-md sm:p-space-lg flex flex-col justify-between" data-category="ui-ux web-development">
+<div>
+<div class="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-outline-variant/30 bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]" data-alt="A refined, minimalist light-mode UI design system workspace for Lumina Studio. The screen showcases modular component tokens, typography scales, color swatches in cobalt blue and slate gray, and interactive button states arranged in a crisp Bento grid. Soft studio lighting, clean white surfaces, and sharp architectural lines emphasize editorial clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0ssZntlcaZ0BDnMm203xH5IcnIIs3y9SfY8a5CqwwF0V1qhbANjYUgDi6qbsITxfu0NSU7dkXytGvFQHsLlngD4OdWKlU-zU_AY1asyJ8NkqkPPODfnvumV1SHNxBtt9WfNSf3-irKkTXNkOyLNo6oRVIyM2bzLKvRJZcTrbG7R2qgl97BQDqMTfCbnaG9v8YDAxiMLxtL_3IljDn-vQTWoOKj6MqtkH7ZO6WiAq6"/>
+</div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-primary">02 / DESIGN SYSTEM &amp; COMPONENT ENGINE</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-2.5">Lumina Studio</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5">
+            Multi-brand design token compiler and accessible React component library with automated Figma synchronization and live documentation.
+          </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">Next.js</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">Tailwind CSS</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">Radix UI</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">Figma API</span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between gap-4">
+<a class="group inline-flex items-center gap-1.5 font-title-md text-body-md text-primary hover:text-primary-container transition-colors" href="#">
+<span>View Project</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="code">code</span>
+<span>GitHub Repository</span>
+</a>
+</div>
+</article>
+<!-- Card 3: Synthetix AI -->
+<article class="project-card bento-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-md sm:p-space-lg flex flex-col justify-between" data-category="ai-automation developer-tools">
+<div>
+<div class="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-outline-variant/30 bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]" data-alt="A sleek light-mode developer workflow interface for Synthetix AI, showing an automated code review and LLM orchestration pipeline. Node-based workflow blocks connect cleanly with cobalt blue accent lines on a bright off-white background, paired with monospace code snippets and structured evaluation metrics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuKN-5R89QmoKrUaivQy3t27S_rBbIlmfzKmhLMIDs5IGhE2e07nOkAgo4MUXIufzc2pTihkcUSNTYH3Ai0iGEL2L57s2sY9DsmUqZPxT0mRokJf4kr4-32aQY4nfm6QEc6yY02IkBAg-MtDONienpq1Byo15PWvD-ek3B8DFKeoczeCBoSZ3ZVp0Efdc_5qmV_I6qD0bTtOUkWYdVxzyvWPHR_blWfDG0KuWNt4js"/>
+</div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-primary">03 / DEVELOPER WORKFLOW &amp; AI</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-2.5">Synthetix AI</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5">
+            Autonomous pull-request reviewer and context-aware code synthesis engine built to streamline engineering velocity and enforce architectural standards.
+          </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">Python</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">FastAPI</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">LLM Orchestration</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">Docker</span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between gap-4">
+<a class="group inline-flex items-center gap-1.5 font-title-md text-body-md text-primary hover:text-primary-container transition-colors" href="#">
+<span>View Project</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="code">code</span>
+<span>GitHub Repository</span>
+</a>
+</div>
+</article>
+<!-- Card 4: Pulse Analytics -->
+<article class="project-card bento-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-md sm:p-space-lg flex flex-col justify-between" data-category="web-development">
+<div>
+<div class="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-outline-variant/30 bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]" data-alt="A minimalist light-mode web analytics dashboard for Pulse Analytics, featuring clean conversion funnels, retention cohorts, and real-time traffic sparklines. The interface uses a crisp white and light gray palette with vibrant cobalt blue highlights, geometric sans-serif headings, and generous whitespace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYWgMzAOd_IKWSYtDCLpVUJH43FfwqL885mRqQ2CMOUhdpPAJUUFYT01PhJR93MemNjP0mKGWazbsE9h6kzkHEG3jdyobMGwhEba5KWQqOf4Fu24ZAb0Be4IX9Ci1LUHpBE8frOmNCEayBnMk7A5QqtbtjO9UQg1kqVZKWbnfqTC_ieeiwcjoWNF810qq92A1eTmX6xdTA1tsb_0A6_954ni2GZZm6hmEXZ3p8DXXJ"/>
+</div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-primary">04 / WEB DEVELOPMENT</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-2.5">Pulse Analytics</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5">
+            Privacy-first product analytics platform with real-time event streaming, custom funnel builders, and lightweight client-side SDKs.
+          </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">React</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">Node.js</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">GraphQL</span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between gap-4">
+<a class="group inline-flex items-center gap-1.5 font-title-md text-body-md text-primary hover:text-primary-container transition-colors" href="#">
+<span>View Project</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="code">code</span>
+<span>GitHub Repository</span>
+</a>
+</div>
+</article>
+<!-- Card 5: Forge CLI -->
+<article class="project-card bento-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-md sm:p-space-lg flex flex-col justify-between" data-category="developer-tools">
+<div>
+<div class="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-outline-variant/30 bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]" data-alt="A high-contrast, modern light-mode terminal and developer tool showcase for Forge CLI. A clean macOS-style window displays crisp monospace command outputs, build dependency trees, and WebAssembly compilation benchmarks accented in cobalt blue against a soft off-white editorial backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBchdWC_U6NyCsQ1V0-rsCdtUArlJET75FaHY3_IWnv9AzWflyXw6uc9eK4vQCdV_-U5mecgLLO1nx7_Mal1dB47s2PiSY5WVaSuoldKZGV-wjJyfsAIy-kT6AD75aXEUelCcz2c9CtNkMaaoLFtA--uYRUNdN-YVJW7sGu2KwZBLF7csAxVloSwhwZ3EwZLNkNeqfn8vC4jU4y2zsAWLQo9_lZO7ESefiyRfhRDUd"/>
+</div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-primary">05 / DEVELOPER TOOLS</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-2.5">Forge CLI</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5">
+            Zero-config monorepo scaffolding and task runner compiled to native binaries, delivering deterministic builds and instant local caching.
+          </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">Rust</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">WebAssembly</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">CLI</span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between gap-4">
+<a class="group inline-flex items-center gap-1.5 font-title-md text-body-md text-primary hover:text-primary-container transition-colors" href="#">
+<span>View Project</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="code">code</span>
+<span>GitHub Repository</span>
+</a>
+</div>
+</article>
+<!-- Card 6: VectorFlow -->
+<article class="project-card bento-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-md sm:p-space-lg flex flex-col justify-between" data-category="ai-automation">
+<div>
+<div class="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-outline-variant/30 bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]" data-alt="An abstract yet structured light-mode interface for VectorFlow, an AI embedding and semantic search visualizer. High-dimensional vector clusters are rendered as clean geometric nodes in cobalt blue and slate gray on a bright white canvas, accompanied by similarity score tables and query latency badges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYL6gsrsOEsn-vVUy3-zjdwbyTRczYVPD5XcGdY9KTrRHxeH-YlU083rm6IkQznaNTXFtmCKzktpT3X4HBVVYLD_wSU3wDit0g_y7dxkyTntsTwpdLcYqqVHU8id8TrSY4Iba2SGThUh_HOXHWuM12eopaE2S4zV5O26kNwjqHO8WwEC6Qczsckst9iwaEyiQZoANHlUajqEKUt3DJOCjqLuNFHWiIRGc30rqumiBg"/>
+</div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-primary">06 / AI &amp; AUTOMATION</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-2.5">VectorFlow</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5">
+            Semantic document indexing and hybrid vector search pipeline designed for low-latency retrieval-augmented generation workflows.
+          </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">Python</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">TypeScript</span>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full">Embeddings</span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between gap-4">
+<a class="group inline-flex items-center gap-1.5 font-title-md text-body-md text-primary hover:text-primary-container transition-colors" href="#">
+<span>View Project</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="code">code</span>
+<span>GitHub Repository</span>
+</a>
+</div>
+</article>
+</section>
+<!-- Back to Homepage Subtle Link -->
+<div class="mt-16 flex justify-center">
+<a class="group inline-flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="transition-transform duration-200 group-hover:-translate-x-1">←</span>
+<span>Back to Homepage</span>
+</a>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-inverse-surface">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-8 gap-4">
+<div class="flex flex-col sm:flex-row items-center gap-4">
+<a class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface" href="#">andre.</a>
+<span class="font-body-md text-body-md text-on-surface-variant">© 2025 Andre. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap justify-center items-center gap-6">
+<a class="text-label-sm font-label-sm text-primary dark:text-inverse-primary font-semibold hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#portfolio">Portfolio</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#experience">Experience</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#about">About Me &amp; Expertise</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<a aria-label="GitHub" class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]" data-icon="code">code</span>
+</a>
+<a aria-label="LinkedIn" class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]" data-icon="work">work</span>
+</a>
+<button class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200 ml-2" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" type="button">
+<span>Back to top</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_upward">arrow_upward</span>
+</button>
+</div>
+</div>
+</footer>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const projectCards = document.querySelectorAll('.project-card');
+    const projectCount = document.getElementById('project-count');
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-filter');
+
+        filterChips.forEach(c => {
+          c.classList.remove('active', 'bg-primary-container', 'text-on-primary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+        });
+
+        chip.classList.add('active', 'bg-primary-container', 'text-on-primary');
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+
+        let visibleCount = 0;
+        projectCards.forEach(card => {
+          const categories = card.getAttribute('data-category').split(' ');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (projectCount) {
+          const padded = String(visibleCount).padStart(2, '0');
+          projectCount.textContent = `${padded} ${visibleCount === 1 ? 'Project' : 'Projects'}`;
+        }
+      });
+    });
+  </script>
+</body></html>
