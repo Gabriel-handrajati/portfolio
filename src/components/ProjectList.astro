@@ -1,13 +1,16 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Card from './Card.astro';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
   heading?: 'h2' | 'h3';
+  /** feature: alternating rows (home page). grid: two-column cards (/projects). */
+  layout?: 'feature' | 'grid';
 }
 
-const { projects, heading = 'h3' } = Astro.props;
+const { projects, heading = 'h3', layout = 'feature' } = Astro.props;
 ---
 
 {projects.length === 0 ? (
@@ -15,6 +18,14 @@ const { projects, heading = 'h3' } = Astro.props;
     <p class="font-semibold text-ink">No projects published yet.</p>
     <p class="text-ink-muted">Projects will appear here once they are published.</p>
   </div>
+) : layout === 'grid' ? (
+  <ul class="grid gap-5 md:grid-cols-2 md:gap-6" role="list">
+    {projects.map(({ data }, index) => (
+      <Card as="li" data-reveal="up" data-filters={data.filters.join(' ')} class="flex p-5 lg:p-8">
+        <ProjectCard project={data} number={index + 1} layout="grid" heading={heading} />
+      </Card>
+    ))}
+  </ul>
 ) : (
   <ul class="flex flex-col gap-16 lg:gap-24" role="list">
     {projects.map(({ data }, index) => (

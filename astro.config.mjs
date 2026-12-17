@@ -26,6 +26,7 @@ const fontsourceLatin = (pkg, weights) => ({
 });
 
 export default defineConfig({
+  redirects: { '/proyek': '/projects' },
   vite: { plugins: [tailwindcss()] },
   fonts: [
     {

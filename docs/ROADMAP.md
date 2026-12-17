@@ -20,6 +20,7 @@ Tahapan implementasi website portfolio sesuai [DESIGN.md](DESIGN.md). Kerjakan b
 | 5. About Me & Expertise | Selesai | `AboutSection.astro`, `Card.astro`, `AboutText.astro`, data di `profile.about` dan `profile.expertise`. Isi dan foto masih placeholder dari Figma (foto bukan pemilik) |
 | 6. Contact & 7. Footer | Selesai | Dikerjakan bersama atas permintaan pemilik. `ContactSection.astro`, `SiteFooter.astro`, data di `profile.contact`, `profile.email`, `profile.socials`, link section di `src/data/navigation.ts`. Email, tombol Contact, dan link sosial masih placeholder tanpa link 404 |
 | Animasi | Selesai | Di luar Figma, ditambahkan atas permintaan pemilik. Scroll reveal dan stagger lewat `data-reveal`, detail di DESIGN.md bagian "Animasi". Smooth scroll native dengan `scroll-padding-top` 80 px |
+| All Projects | Selesai | Di luar Figma, acuan Stitch. Halaman `/projects` dengan filter kategori, tombol "See All Projects", dan redirect `/proyek` ke `/projects`. Detail di DESIGN.md |
 | 8 | Belum | |
 
 ## Pertanyaan terbuka
@@ -27,7 +28,7 @@ Tahapan implementasi website portfolio sesuai [DESIGN.md](DESIGN.md). Kerjakan b
 Jawab sebelum fase yang terkait dimulai.
 
 1. ~~Bahasa konten~~ Dijawab: bahasa Inggris, `lang="en"`. Copy berbahasa Indonesia yang tersisa di section lain diganti saat fase section itu dikerjakan.
-2. Halaman `/proyek` (arsip semua proyek) tidak ada di Figma. Dipertahankan atau dihapus?
+2. ~~Halaman `/proyek` (arsip semua proyek) tidak ada di Figma. Dipertahankan atau dihapus?~~ Dijawab: diganti `/projects` dengan desain Stitch. `/proyek` dialihkan ke sana.
 3. Isi nyata (proyek, pengalaman, pendidikan, kontak): pakai copy Figma atau data asli pemilik? Copy Figma hanya dipakai sebagai placeholder jika disetujui.
 
 ## Aturan umum setiap fase

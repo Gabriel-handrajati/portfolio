@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Docs hold design reference HTML whose classes must not reach the production CSS. */
+@source not "../../docs";
 
 /*
  * Design tokens, taken from Figma (docs/DESIGN.md).

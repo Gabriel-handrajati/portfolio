@@ -7,11 +7,10 @@ import Hero from '../components/Hero.astro';
 import ProjectList from '../components/ProjectList.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import { profile } from '../data/profile';
-import { getProjects, homeProjectLimit } from '../data/projects';
+import { getFeaturedProjects } from '../data/projects';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
-const projects = await getProjects();
-const showArchive = projects.length > homeProjectLimit;
+const projects = await getFeaturedProjects();
 const title = profile.name ? `${profile.name} | Portofolio` : 'Portofolio Developer';
 ---
 
@@ -26,10 +25,10 @@ const title = profile.name ? `${profile.name} | Portofolio` : 'Portofolio Develo
         titleId="portfolio-title"
         description="A curated collection of full-stack applications, developer tools, and design systems engineered for performance and clarity."
       />
-      <ProjectList projects={projects.slice(0, homeProjectLimit)} />
-      {showArchive && (
-        <Button href="/proyek" variant="secondary" class="self-start">View all projects</Button>
-      )}
+      <ProjectList projects={projects} />
+      <div data-reveal="up" class="flex justify-center">
+        <Button href="/projects" size="lg" icon="arrow-right">See All Projects</Button>
+      </div>
     </div>
   </section>
 

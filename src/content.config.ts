@@ -13,6 +13,10 @@ const projects = defineCollection({
     category: z.string().trim().min(1),
     summary: z.string().trim().min(1),
     stack: z.array(z.string().trim().min(1)).min(1),
+    /** Filters on /projects that match this project. Labels are in src/data/projects.ts. */
+    filters: z.array(z.enum(['web-development', 'ai-automation', 'ui-ux', 'developer-tools'])).min(1),
+    /** Shown in Selected Projects on the home page (first 3 by `order`). */
+    featured: z.boolean().default(false),
     /** Display order, lowest first. */
     order: z.number().int(),
     visual: image(),

@@ -21,13 +21,17 @@ Simpan gambar proyek di `src/assets/projects/`, lalu tambahkan satu file `.md` p
 ```md
 ---
 title: "Nama proyek"
+category: "Label singkat di kartu"
 summary: "Masalah yang diselesaikan proyek ini."
-contribution: "Bagian yang saya kerjakan."
 stack: ["Astro", "Tailwind CSS"]
-publishedAt: 2026-12-09
+filters: [web-development, developer-tools]
+featured: true
+order: 4
 visual: "../../assets/projects/nama-proyek.png"
 visualAlt: "Deskripsi singkat isi gambar proyek."
 ---
 ```
 
-Gunakan `github` dan `demo` untuk URL repositori dan demo, jika tersedia. Beranda menampilkan maksimal enam proyek terbaru berdasarkan `publishedAt`. Tautan ke katalog `/proyek` muncul saat jumlahnya lebih dari enam.
+Gunakan `github` dan `demo` untuk URL repositori dan demo, jika tersedia. Pilihan `filters`: `web-development`, `ai-automation`, `ui-ux`, `developer-tools` (minimal satu).
+
+Semua proyek tampil di `/projects`, diurutkan dari `order` terkecil. Beranda menampilkan maksimal tiga proyek dengan `featured: true`.

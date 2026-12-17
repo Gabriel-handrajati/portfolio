@@ -1,0 +1,108 @@
+---
+import Icon from '../components/Icon.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { profile } from '../data/profile';
+import { getProjectFilters, getProjects } from '../data/projects';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const projects = await getProjects();
+const filters = [{ id: 'all', label: 'All Projects' }, ...getProjectFilters(projects)];
+const title = `All Projects | ${profile.name ?? 'Portfolio'}`;
+const intro =
+  "A collection of projects I've built, explored, and experimented with across software engineering, AI, and digital product development.";
+const count = `${String(projects.length).padStart(2, '0')} ${projects.length === 1 ? 'Project' : 'Projects'}`;
+---
+
+<SiteLayout title={title} description={intro}>
+  <div class="container-page pt-6 pb-12 md:pt-12 md:pb-24">
+    <header class="grid grid-cols-[1fr_auto] items-center gap-x-4">
+      <p data-reveal="up" class="mb-2 font-mono text-label-sm font-medium text-accent md:col-span-2 md:mb-3 md:text-label">
+        MY WORK / PROJECT ARCHIVE
+      </p>
+      <h1 data-reveal="up" class="col-span-2 mb-3 text-h1 text-ink md:mb-5">All Projects.</h1>
+      <p data-reveal="up" class="col-span-2 max-w-2xl text-body-sm text-ink-muted md:col-span-1 md:text-body-lg">{intro}</p>
+      {/* Beside the label on mobile, a pill at the bottom right from 768 px. */}
+      <p
+        id="project-count"
+        data-reveal="up"
+        role="status"
+        class="col-start-2 row-start-1 mb-2 font-mono text-label font-medium whitespace-nowrap text-ink-muted md:row-start-3 md:mb-0 md:self-end md:rounded-full md:border md:border-border/40 md:bg-white md:px-4 md:py-2 md:text-ink"
+      >
+        {count}
+      </p>
+    </header>
+
+    {projects.length > 0 && (
+      <div
+        id="project-filters"
+        data-reveal="up"
+        role="group"
+        aria-label="Filter projects by category"
+        class="-mx-5 mt-4.5 flex scroll-px-5 gap-2 overflow-x-auto px-5 py-1.5 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:mt-10.5 md:flex-wrap md:gap-2.5 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {filters.map(({ id, label }) => (
+          <button
+            type="button"
+            data-filter={id}
+            aria-pressed={id === 'all' ? 'true' : 'false'}
+            class="inline-flex min-h-11 shrink-0 items-center rounded-full border border-border/40 bg-white px-4 font-mono text-label-sm font-medium whitespace-nowrap text-ink-muted transition-colors duration-150 hover:border-accent/40 hover:text-ink active:translate-y-px aria-pressed:border-accent-fill aria-pressed:bg-accent-fill aria-pressed:text-white md:text-label"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div id="project-list" class="mt-4.5 md:mt-8.5">
+      <ProjectList projects={projects} layout="grid" heading="h2" />
+    </div>
+
+    <p class="mt-10 flex justify-center md:mt-16">
+      <a
+        href="/"
+        class="inline-flex min-h-11 items-center gap-2 font-mono text-label font-medium text-ink-muted underline-offset-4 hover:text-accent hover:underline"
+      >
+        <Icon name="arrow-right" size={16} class="shrink-0 rotate-180" />
+        Back to Homepage
+      </a>
+    </p>
+  </div>
+</SiteLayout>
+
+<style>
+  /* Filtering needs JS. Without it every project is listed. */
+  :global(html:not(.js)) #project-filters {
+    display: none;
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#project-filters button');
+  const items = document.querySelectorAll<HTMLElement>('#project-list [data-filters]');
+  const count = document.getElementById('project-count');
+
+  // On small screens the filters scroll sideways. Bring a clipped one fully into view.
+  const showWhole = (button: HTMLButtonElement) => button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+  buttons.forEach((button) => {
+    // Keyboard focus only: scrolling during a mouse press would move the button off the pointer.
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) showWhole(button);
+    });
+
+    button.addEventListener('click', () => {
+      showWhole(button);
+      const filter = button.dataset.filter ?? 'all';
+      let visible = 0;
+
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      items.forEach((item) => {
+        const matches = filter === 'all' || (item.dataset.filters ?? '').split(' ').includes(filter);
+        item.hidden = !matches;
+        if (matches) visible += 1;
+      });
+
+      if (count) count.textContent = `${String(visible).padStart(2, '0')} ${visible === 1 ? 'Project' : 'Projects'}`;
+    });
+  });
+</script>
