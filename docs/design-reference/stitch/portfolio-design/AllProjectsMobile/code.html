@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>All Projects — Andre. Software Engineering Portfolio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#bdc2ff",
+            "on-primary-fixed": "#000964",
+            "surface-dim": "#dcd9d9",
+            "surface-tint": "#3045f2",
+            "on-tertiary-fixed-variant": "#43474d",
+            "on-surface": "#1c1b1b",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#314586",
+            "tertiary": "#4f5359",
+            "tertiary-fixed-dim": "#c3c7cd",
+            "inverse-primary": "#bdc2ff",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e5e2e1",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#dce1ff",
+            "on-background": "#1c1b1b",
+            "surface-container-low": "#f6f3f2",
+            "on-surface-variant": "#444656",
+            "secondary": "#475b9c",
+            "error": "#ba1a1a",
+            "surface-container-high": "#ebe7e7",
+            "inverse-surface": "#313030",
+            "tertiary-container": "#676b71",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "primary": "#1e35e7",
+            "on-secondary-fixed-variant": "#2e4383",
+            "on-secondary-fixed": "#00164e",
+            "on-primary-container": "#ecebff",
+            "background": "#fcf9f8",
+            "inverse-on-surface": "#f3f0ef",
+            "on-primary-fixed-variant": "#0021dc",
+            "on-error-container": "#93000a",
+            "surface-container": "#f0edec",
+            "secondary-fixed-dim": "#b5c4ff",
+            "surface-container-highest": "#e5e2e1",
+            "outline": "#757688",
+            "outline-variant": "#c5c5d9",
+            "primary-container": "#4054ff",
+            "on-tertiary-container": "#e9ecf3",
+            "primary-fixed": "#dfe0ff",
+            "error-container": "#ffdad6",
+            "tertiary-fixed": "#dfe2e9",
+            "secondary-container": "#a2b6fe",
+            "surface": "#fcf9f8",
+            "surface-bright": "#fcf9f8",
+            "on-tertiary-fixed": "#181c21"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-lg": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "3.5rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "label-sm": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "label-lg": ["JetBrains Mono"],
+            "title-lg": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg": ["44px", { "lineHeight": "50px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg": ["64px", { "lineHeight": "68px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased overflow-x-hidden max-w-[390px] mx-auto shadow-[0_0_40px_rgba(9,35,99,0.06)] min-h-screen flex flex-col">
+<!-- Mobile Navigation Bar -->
+<header class="sticky top-0 z-40 w-full bg-surface/95 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-4 py-3.5">
+<a class="text-headline-sm font-headline-sm font-bold text-on-surface tracking-tight" href="#">andre.</a>
+<div class="flex items-center gap-2.5">
+<a class="bg-inverse-surface text-inverse-on-surface rounded-full px-3.5 py-2 font-label-sm text-label-sm active:scale-95 transition-all duration-200" href="#">
+          Download CV
+        </a>
+<button aria-label="Open navigation menu" class="w-9 h-9 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface active:scale-95 transition-all duration-200" id="menu-toggle">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Mobile Drawer Overlay -->
+<div class="fixed inset-0 z-50 hidden" id="mobile-drawer">
+<div class="absolute inset-0 bg-on-surface/30 backdrop-blur-xs" id="drawer-backdrop"></div>
+<nav class="relative bg-surface-container-lowest w-full p-6 rounded-b-xl shadow-[0_12px_32px_rgba(9,35,99,0.12)] flex flex-col gap-5">
+<div class="flex justify-between items-center">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">andre.</span>
+<button aria-label="Close navigation menu" class="w-9 h-9 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface" id="menu-close">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-3 pt-2">
+<a class="font-title-md text-title-md text-primary font-semibold py-1.5" href="#">Portfolio</a>
+<a class="font-title-md text-title-md text-on-surface-variant font-medium py-1.5" href="#">Experience</a>
+<a class="font-title-md text-title-md text-on-surface-variant font-medium py-1.5" href="#">About Me &amp; Expertise</a>
+<a class="font-title-md text-title-md text-on-surface-variant font-medium py-1.5" href="#">Contact</a>
+</div>
+</nav>
+</div>
+<!-- Main Content -->
+<main class="flex-1 w-full px-4 pt-6 pb-12">
+<!-- Page Introduction -->
+<section class="mb-6">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-primary">MY WORK / ENGINEERING PORTFOLIO</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant" id="project-count">06 Projects</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-3">All Projects.</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">A collection of problem-driven software projects exploring system architecture, security, software quality, performance, and efficient data management.</p>
+</section>
+<!-- Project Categories (Horizontally Scrollable) -->
+<section class="mb-6 -mx-4 px-4 overflow-x-auto no-scrollbar">
+<div aria-label="Project categories" class="flex items-center gap-2 w-max pb-1" role="tablist"><button class="filter-chip active bg-primary-container text-on-primary font-label-sm text-label-sm px-4 py-2.5 rounded-full whitespace-nowrap transition-all duration-200 active:scale-95" data-filter="all">All Projects</button><button class="filter-chip bg-surface-container-lowest text-on-surface-variant border border-outline-variant/50 font-label-sm text-label-sm px-4 py-2.5 rounded-full whitespace-nowrap transition-all duration-200 active:scale-95" data-filter="enterprise">Enterprise Systems</button><button class="filter-chip bg-surface-container-lowest text-on-surface-variant border border-outline-variant/50 font-label-sm text-label-sm px-4 py-2.5 rounded-full whitespace-nowrap transition-all duration-200 active:scale-95" data-filter="integration">Data &amp; System Integration</button><button class="filter-chip bg-surface-container-lowest text-on-surface-variant border border-outline-variant/50 font-label-sm text-label-sm px-4 py-2.5 rounded-full whitespace-nowrap transition-all duration-200 active:scale-95" data-filter="ai">AI &amp; Intelligent Systems</button><button class="filter-chip bg-surface-container-lowest text-on-surface-variant border border-outline-variant/50 font-label-sm text-label-sm px-4 py-2.5 rounded-full whitespace-nowrap transition-all duration-200 active:scale-95" data-filter="automation">Business Process Automation</button><button class="filter-chip bg-surface-container-lowest text-on-surface-variant border border-outline-variant/50 font-label-sm text-label-sm px-4 py-2.5 rounded-full whitespace-nowrap transition-all duration-200 active:scale-95" data-filter="infrastructure">Developer Infrastructure</button><button class="filter-chip bg-surface-container-lowest text-on-surface-variant border border-outline-variant/50 font-label-sm text-label-sm px-4 py-2.5 rounded-full whitespace-nowrap transition-all duration-200 active:scale-95" data-filter="research">Applied Research</button></div>
+</section>
+<!-- Project Gallery (Single-Column Stack of 6 Cards) -->
+<section class="flex flex-col gap-5" id="project-gallery"><article class="project-card bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-[0_8px_24px_rgba(9,35,99,0.06)] transition-all duration-200" data-category="enterprise"><div class="overflow-hidden rounded-lg mb-4 bg-surface-container-low"><img class="w-full h-44 object-cover" data-alt="A clean, minimalist cloud infrastructure dashboard interface displayed on a sleek laptop screen in a bright, modern architectural studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq6GGsQlV2Q1OcUgtVv5455jp2E7t3drqTkoDDKyyQpLv9BupnQi06OAw6J1sJz6FE1HXT0fVFHWqQuWk1tdCvMeXdUm2BEcfIifGJy6lhL3FhnjeYsYNLFrUOW_tBb3YI4vi7CFirm1JikHCovNXKnRNLpbKQAsvALrHE1FISOs2cZwwvo9B8OpV0ixfbfKN0gt09xCFEHPa_wPQbWP6yikITFKhSWb1JvlM7soPk"/></div><div class="flex items-center justify-between mb-2"><span class="font-label-sm text-label-sm text-primary">01 / ENTERPRISE SYSTEMS</span><span class="font-label-sm text-label-sm text-on-surface-variant">2025</span></div><h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">Aetheris Cloud</h2><p class="font-body-md text-body-md text-on-surface-variant mb-4">Multi-region Kubernetes deployment console with real-time telemetry, automated canary rollbacks, and cost-anomaly alerts.</p><div class="mb-3"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Engineering Highlights</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">Zero-Downtime Rollbacks</span><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">Multi-Region Failover</span></div></div><div class="mb-5"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Technology Stack</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">TypeScript</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">Next.js</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">Go</span></div></div><div class="flex items-center justify-between pt-3 border-t border-outline-variant/30"><a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary font-medium group" href="#">View Case Study<span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span></a><a class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">GitHub Repository<span class="material-symbols-outlined text-[15px]">open_in_new</span></a></div></article><article class="project-card bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-[0_8px_24px_rgba(9,35,99,0.06)] transition-all duration-200" data-category="integration"><div class="overflow-hidden rounded-lg mb-4 bg-surface-container-low"><img class="w-full h-44 object-cover" data-alt="An editorial design system and component library showcase arranged in a crisp Bento grid layout on a pristine white surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACh3FZLaJIEDb8fIbeC8onYnizi_72BpNDDisVz3c91g1Qzjrq2Fp9u7ZQ3WReKZNRAACZ-Kq_1xr2au0sm9t6WvwoxDkOVo-V3sBvV-aoMEnc31Ddx9tTIeXIJOVKgWeZMQe72CfxQUcog7flNr6bj38GGOz8rvn7vlXgbhr2aAp6Nl3gE79X7agQr13HILS7JBkXrDVST5Yv-LDHih-knkdn2KKXDlmDK-l9o3Gg"/></div><div class="flex items-center justify-between mb-2"><span class="font-label-sm text-label-sm text-primary">02 / DATA &amp; SYSTEM INTEGRATION</span><span class="font-label-sm text-label-sm text-on-surface-variant">2024</span></div><h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">Lumina Studio</h2><p class="font-body-md text-body-md text-on-surface-variant mb-4">Token-driven design system and Figma-to-React compiler supporting 40+ accessible primitives and automated visual regression.</p><div class="mb-3"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Engineering Highlights</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">AST Token Compiler</span><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">Visual Regression CI</span></div></div><div class="mb-5"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Technology Stack</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">React</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">Tailwind CSS</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">Figma API</span></div></div><div class="flex items-center justify-between pt-3 border-t border-outline-variant/30"><a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary font-medium group" href="#">View Case Study<span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span></a><a class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">GitHub Repository<span class="material-symbols-outlined text-[15px]">open_in_new</span></a></div></article><article class="project-card bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-[0_8px_24px_rgba(9,35,99,0.06)] transition-all duration-200" data-category="ai"><div class="overflow-hidden rounded-lg mb-4 bg-surface-container-low"><img class="w-full h-44 object-cover" data-alt="An abstract, minimalist 3D visualization of neural network nodes and glowing cobalt blue data pathways suspended in a bright, airy off-white space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDySVrrgAj5193NEYw1ntGYX9NU7ev2llUH89l9-kgHSxrAwjzufj5SOvUG9izBXZDsTtggYl9XExGAti84imNAPeQ2XIjW5tFbVyCzwuUVJtlNcgnCpOIsQQSCFQSaXRkTkHEqPqfet2gZ4M-3KAl8_ctZatL-mtOuj0FCY06FQh4oy_47RwVFXkQ-DTtqCd3eyqD-JgO8oKVZKaDNCTXnEpnueJ79mTCACX32QgPA"/></div><div class="flex items-center justify-between mb-2"><span class="font-label-sm text-label-sm text-primary">03 / AI &amp; INTELLIGENT SYSTEMS</span><span class="font-label-sm text-label-sm text-on-surface-variant">2024</span></div><h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">Synthetix AI</h2><p class="font-body-md text-body-md text-on-surface-variant mb-4">Autonomous code-review and PR triage agent that indexes repository architecture to surface security and performance regressions.</p><div class="mb-3"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Engineering Highlights</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">Semantic Graph Indexing</span><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">Automated PR Triage</span></div></div><div class="mb-5"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Technology Stack</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">Python</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">LangGraph</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">pgvector</span></div></div><div class="flex items-center justify-between pt-3 border-t border-outline-variant/30"><a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary font-medium group" href="#">View Case Study<span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span></a><a class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">GitHub Repository<span class="material-symbols-outlined text-[15px]">open_in_new</span></a></div></article><article class="project-card bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-[0_8px_24px_rgba(9,35,99,0.06)] transition-all duration-200" data-category="automation"><div class="overflow-hidden rounded-lg mb-4 bg-surface-container-low"><img class="w-full h-44 object-cover" data-alt="A high-contrast, minimalist web analytics interface showing real-time event streams and clean bar charts in cobalt blue and slate gray on a pure white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz2ZlUmIpa_z-XSQtw9kArjFM_ygigqxLKU-hvQKLN61aH9G6ZtaFc-ydHJH4tl1xx27KgEdDO5YezkMCiLLZJXxRVQ4z4D1cDEYw16xtMkpK7eJiUkRZATV7x735NPp9nAF9UggF6B35qtz2x5wkMY01HGtkEG3Tq3jLpMFCuAR3cnloJgY294IXhsFr6lpe4102h3b95ZID6HKuofgsKbqIUniDskgvPfAFQSjo-"/></div><div class="flex items-center justify-between mb-2"><span class="font-label-sm text-label-sm text-primary">04 / BUSINESS PROCESS AUTOMATION</span><span class="font-label-sm text-label-sm text-on-surface-variant">2024</span></div><h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">Pulse Analytics</h2><p class="font-body-md text-body-md text-on-surface-variant mb-4">Privacy-first product analytics engine built on ClickHouse, delivering sub-50ms funnel queries for high-traffic web apps.</p><div class="mb-3"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Engineering Highlights</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">Sub-50ms Funnel Queries</span><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">Zero-Cookie Ingestion</span></div></div><div class="mb-5"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Technology Stack</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">ClickHouse</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">Rust</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">SvelteKit</span></div></div><div class="flex items-center justify-between pt-3 border-t border-outline-variant/30"><a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary font-medium group" href="#">View Case Study<span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span></a><a class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">GitHub Repository<span class="material-symbols-outlined text-[15px]">open_in_new</span></a></div></article><article class="project-card bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-[0_8px_24px_rgba(9,35,99,0.06)] transition-all duration-200" data-category="infrastructure"><div class="overflow-hidden rounded-lg mb-4 bg-surface-container-low"><img class="w-full h-44 object-cover" data-alt="A sleek, modern developer terminal window floating over a soft light-gray Bento card background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyG4qx3mr4Ob0Dug-9M1tg8I-mcQxZUWbN4wrkufTa9ATHS3Ms0wRCNq-VE2KUhIqAWwIH3FjPaO9nU_el4FkEQqShOMGRr-528ljvUx3y3s9DnisC8KboFE9bdPenIj0quPkXCvFRSB7qpuHdb9Guaf5QgHH0lFJsGYHmxNaEU4xGXH9houF3mPIyORQ_MHDmS3s6WVg49jTgzIlWuvwL4OuU9mw3X_D7sfLshrNQ"/></div><div class="flex items-center justify-between mb-2"><span class="font-label-sm text-label-sm text-primary">05 / DEVELOPER INFRASTRUCTURE</span><span class="font-label-sm text-label-sm text-on-surface-variant">2023</span></div><h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">Forge CLI</h2><p class="font-body-md text-body-md text-on-surface-variant mb-4">Zero-config monorepo scaffolder and local environment orchestrator that cuts onboarding setup time from hours to seconds.</p><div class="mb-3"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Engineering Highlights</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">Parallel Container Init</span><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">Deterministic Builds</span></div></div><div class="mb-5"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Technology Stack</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">Rust</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">Docker</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">YAML</span></div></div><div class="flex items-center justify-between pt-3 border-t border-outline-variant/30"><a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary font-medium group" href="#">View Case Study<span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span></a><a class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">GitHub Repository<span class="material-symbols-outlined text-[15px]">open_in_new</span></a></div></article><article class="project-card bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-[0_8px_24px_rgba(9,35,99,0.06)] transition-all duration-200" data-category="research"><div class="overflow-hidden rounded-lg mb-4 bg-surface-container-low"><img class="w-full h-44 object-cover" data-alt="A minimalist node-based workflow editor interface on a pure white canvas, showing connected AI embedding pipelines with crisp cobalt blue connectors and clean monospace labels." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMQHvUCbtTTftfFKowUmXwc6wt7MJB6stB92XmIHbFK24veBCBYCwtBajIF8XzaLJrpVrO3CIpUvOpcMtdnSIbpXoSg8ZWWj4m3eCs7Wv0hNNnusFQFw0UNqEjp1PY9kUxmrgdq3QZGboSFeUz3SMYYpqJtghzjWd79z3DvzAdIPj5dpAO0zV6XpsJNlyHVR4Gni_Ao2pbhHpNLM9ERKkEteJ2LjUkrLysA1RxxPoM"/></div><div class="flex items-center justify-between mb-2"><span class="font-label-sm text-label-sm text-primary">06 / APPLIED RESEARCH</span><span class="font-label-sm text-label-sm text-on-surface-variant">2023</span></div><h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">VectorFlow</h2><p class="font-body-md text-body-md text-on-surface-variant mb-4">Streaming ETL pipeline for unstructured documents, automating chunking, hybrid embedding generation, and vector indexing.</p><div class="mb-3"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Engineering Highlights</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">Hybrid Vector Search</span><span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed rounded-full px-2.5 py-1">Backpressure Streaming</span></div></div><div class="mb-5"><span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Technology Stack</span><div class="flex flex-wrap gap-1.5"><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">TypeScript</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">OpenAI</span><span class="font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant rounded-full px-2.5 py-1">Qdrant</span></div></div><div class="flex items-center justify-between pt-3 border-t border-outline-variant/30"><a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary font-medium group" href="#">View Case Study<span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span></a><a class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">GitHub Repository<span class="material-symbols-outlined text-[15px]">open_in_new</span></a></div></article></section>
+</main>
+<!-- Compact Portfolio Footer -->
+<footer class="w-full bg-surface-container-low px-4 py-8 mt-auto">
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">
+          ← Back to Homepage
+        </a>
+<button class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" id="back-to-top">
+          Back to top
+          <span class="material-symbols-outlined text-[15px]">arrow_upward</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-x-5 gap-y-2">
+<a class="font-label-sm text-label-sm text-primary font-semibold" href="#">Portfolio</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Experience</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">About Me &amp; Expertise</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/30">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">andre.</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2025 Andre. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+
+    function toggleDrawer(show) {
+      mobileDrawer.classList.toggle('hidden', !show);
+    }
+
+    menuToggle.addEventListener('click', () => toggleDrawer(true));
+    menuClose.addEventListener('click', () => toggleDrawer(false));
+    drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const projectCards = document.querySelectorAll('.project-card');
+    const projectCount = document.getElementById('project-count');
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-filter');
+
+        filterChips.forEach(c => {
+          c.classList.remove('active', 'bg-primary-container', 'text-on-primary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/50');
+        });
+
+        chip.classList.add('active', 'bg-primary-container', 'text-on-primary');
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/50');
+
+        let visibleCount = 0;
+        projectCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        projectCount.textContent = `0${visibleCount} Project${visibleCount === 1 ? '' : 's'}`;
+      });
+    });
+
+    document.getElementById('back-to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body></html>

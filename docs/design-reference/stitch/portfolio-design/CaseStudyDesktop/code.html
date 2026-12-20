@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Enterprise Procurement Management System — Engineering Case Study | andre.</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#e5e2e1",
+            "surface-tint": "#3045f2",
+            "secondary": "#475b9c",
+            "tertiary": "#4f5359",
+            "on-secondary-fixed-variant": "#2e4383",
+            "surface-container": "#f0edec",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f6f3f2",
+            "on-primary-fixed": "#000964",
+            "surface": "#fcf9f8",
+            "inverse-primary": "#bdc2ff",
+            "primary-fixed": "#dfe0ff",
+            "surface-container-high": "#ebe7e7",
+            "background": "#fcf9f8",
+            "on-secondary-fixed": "#00164e",
+            "outline-variant": "#c5c5d9",
+            "on-surface-variant": "#444656",
+            "outline": "#757688",
+            "on-background": "#1c1b1b",
+            "primary": "#1e35e7",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#0021dc",
+            "surface-bright": "#fcf9f8",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#e9ecf3",
+            "error": "#ba1a1a",
+            "inverse-surface": "#313030",
+            "tertiary-fixed": "#dfe2e9",
+            "on-secondary-container": "#314586",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#dcd9d9",
+            "on-tertiary-fixed-variant": "#43474d",
+            "on-primary-container": "#ecebff",
+            "primary-fixed-dim": "#bdc2ff",
+            "secondary-fixed-dim": "#b5c4ff",
+            "on-surface": "#1c1b1b",
+            "tertiary-container": "#676b71",
+            "secondary-fixed": "#dce1ff",
+            "on-tertiary-fixed": "#181c21",
+            "inverse-on-surface": "#f3f0ef",
+            "surface-container-highest": "#e5e2e1",
+            "on-primary": "#ffffff",
+            "primary-container": "#4054ff",
+            "error-container": "#ffdad6",
+            "secondary-container": "#a2b6fe",
+            "tertiary-fixed-dim": "#c3c7cd",
+            "on-error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "2rem",
+            "space-xl": "3.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "label-sm": ["JetBrains Mono"],
+            "display-lg": ["Space Grotesk"],
+            "title-md": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "label-lg": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg": ["64px", { "lineHeight": "68px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg": ["44px", { "lineHeight": "50px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .bento-shadow {
+      box-shadow: 0 10px 30px -10px rgba(9, 35, 99, 0.06);
+    }
+    .bento-card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bento-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -12px rgba(9, 35, 99, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-surface dark:bg-inverse-surface">
+<nav class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<a class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface tracking-tight" href="#">andre.</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary font-semibold hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Portfolio</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Experience</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">About Me &amp; Expertise</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2 bg-primary-container text-on-primary font-title-md text-label-lg px-4 py-2 rounded-lg hover:bg-primary transition-all duration-200 active:scale-95" href="#">
+<span>Download CV</span>
+<span class="material-symbols-outlined text-[18px]">download</span>
+</a>
+</div>
+</nav>
+</header>
+<!-- Main Content Container -->
+<main class="max-w-7xl mx-auto px-8 pt-10 pb-24">
+<div class="flex flex-col lg:flex-row gap-12 items-start">
+<!-- Sticky Table of Contents Sidebar (Desktop) -->
+<aside class="hidden lg:block w-64 shrink-0 sticky top-24">
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow">
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-4">Case Study Index</p>
+<ul class="space-y-1.5" id="toc-list">
+<li><a class="toc-link block px-3 py-1.5 rounded-lg font-label-lg text-label-lg text-primary bg-primary-fixed/40 font-semibold transition-colors" data-toc="overview" href="#overview">01. Overview</a></li>
+<li><a class="toc-link block px-3 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" data-toc="problem-requirements" href="#problem-requirements">02. Problem &amp; Requirements</a></li>
+<li><a class="toc-link block px-3 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" data-toc="methodology" href="#methodology">03. Methodology</a></li>
+<li><a class="toc-link block px-3 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" data-toc="architecture" href="#architecture">04. Architecture</a></li>
+<li><a class="toc-link block px-3 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" data-toc="data-integration" href="#data-integration">05. Data &amp; Integration</a></li>
+<li><a class="toc-link block px-3 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" data-toc="security" href="#security">06. Security</a></li>
+<li><a class="toc-link block px-3 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" data-toc="software-quality" href="#software-quality">07. Software Quality</a></li>
+<li><a class="toc-link block px-3 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" data-toc="implementation" href="#implementation">08. Implementation</a></li>
+<li><a class="toc-link block px-3 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" data-toc="testing" href="#testing">09. Testing</a></li>
+<li><a class="toc-link block px-3 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" data-toc="outcomes" href="#outcomes">10. Outcomes</a></li>
+</ul>
+</div>
+</aside>
+<!-- Main Editorial Content Column -->
+<div class="flex-1 min-w-0 space-y-space-xl">
+<!-- 1. Case Study Hero -->
+<section class="space-y-6">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<a class="inline-flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span>Back to All Projects</span>
+</a>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">
+              Enterprise Systems
+            </span>
+</div>
+<div class="space-y-4">
+<h1 class="font-display-lg text-display-lg text-on-surface">
+              Enterprise Procurement Management System
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+              An end-to-end internal procurement platform designed to unify purchase requisitions, multi-tier approval workflows, vendor management, and financial auditability within a single transactional system.
+            </p>
+</div>
+<!-- Engineering Highlights & Tech Stack -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/40 bento-shadow">
+<p class="font-label-sm text-label-sm text-outline uppercase mb-3">Engineering Highlights</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">Modular Architecture</span>
+<span class="px-3 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">Role-Based Access Control</span>
+<span class="px-3 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">Transactional Integrity</span>
+<span class="px-3 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">Audit Logging</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/40 bento-shadow">
+<p class="font-label-sm text-label-sm text-outline uppercase mb-3">Technology Stack</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">TypeScript</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">React</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Node.js</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">PostgreSQL</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Redis</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Docker</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center gap-2 bg-primary-container text-on-primary font-title-md text-title-md px-6 py-3 rounded-lg hover:bg-primary transition-all duration-200 active:scale-95 bento-shadow" href="#">
+<span>Live Demo</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<a class="inline-flex items-center gap-2 bg-surface-container-lowest text-on-surface border border-outline-variant font-title-md text-title-md px-6 py-3 rounded-lg hover:bg-surface-container-low transition-all duration-200 active:scale-95" href="#">
+<span>GitHub Repository</span>
+<span class="material-symbols-outlined text-[18px]">code</span>
+</a>
+</div>
+<!-- Large System Interface Preview -->
+<div class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 bento-shadow mt-6">
+<div class="rounded-lg overflow-hidden bg-surface-container-low aspect-[16/9]">
+<img class="w-full h-full object-cover" data-alt="A high-resolution, modern editorial UI mockup of an Enterprise Procurement Management System dashboard displayed in a crisp light-mode interface. The screen features a clean white and soft light-gray bento grid layout with cobalt blue (#4054FF) accents, showing purchase requisition tables, multi-tier approval status badges, and vendor spend analytics. Minimalist typography, generous whitespace, and sharp 1px borders convey technical precision and executive clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_REDZwdjSsxFSoySCWPiYG5MN20qga407tI4EtEFgKqPZ5h9FLr0-UAO88kmPQDd8dNWMhtbSj-eOXPV4p3ozLcnid0apo3kpe8zzbRczyGixgCSU_AzE4SvE5RGfb9zI1c5BKD6bP0W8RPlQgIXDRVGbIlXJN5aqB_QCb9EJop53CUrNjMhMB-4PogG8ey3Yl6Z_sqEzGTb3ZBopoK8_5YNfFUFPNoyRSUytZdyj"/>
+</div>
+</div>
+</section>
+<!-- 2. Case Study Overview -->
+<section class="scroll-mt-24 space-y-6" id="overview">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-full">01</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Case Study Overview</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-6 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow bento-card-hover">
+<p class="font-label-sm text-label-sm text-outline uppercase mb-2">Project Objective</p>
+<p class="font-body-md text-body-md text-on-surface">
+                Replace fragmented spreadsheet and email-based purchasing workflows with a centralized, auditable, and role-enforced procurement platform.
+              </p>
+</div>
+<div class="md:col-span-6 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow bento-card-hover">
+<p class="font-label-sm text-label-sm text-outline uppercase mb-2">Target Users</p>
+<p class="font-body-md text-body-md text-on-surface">
+                Department Requesters, Budget Approvers, Procurement Officers, Finance Controllers, and External Vendor Contacts.
+              </p>
+</div>
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow bento-card-hover">
+<p class="font-label-sm text-label-sm text-outline uppercase mb-2">Project Scope</p>
+<p class="font-body-md text-body-md text-on-surface">
+                Requisition intake, dynamic approval routing, PO generation, goods receipt matching, and immutable audit trails.
+              </p>
+</div>
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow bento-card-hover">
+<p class="font-label-sm text-label-sm text-outline uppercase mb-2">Development Methodology</p>
+<p class="font-body-md text-body-md text-on-surface">
+                Iterative, domain-driven delivery with continuous stakeholder validation and automated contract testing.
+              </p>
+</div>
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow bento-card-hover">
+<p class="font-label-sm text-label-sm text-outline uppercase mb-2">Engineering Focus</p>
+<p class="font-body-md text-body-md text-on-surface">
+                Transactional integrity, strict RBAC enforcement, clean modular boundaries, and predictable API performance.
+              </p>
+</div>
+</div>
+</section>
+<!-- 3. Problem Statement & Urgency -->
+<section class="scroll-mt-24 space-y-6" id="problem-requirements">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-full">02</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Problem Statement &amp; Urgency</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/40 bento-shadow space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">The Problem</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Mid-sized organizations frequently outgrow ad-hoc procurement processes. Requests submitted via email or static spreadsheets lack standardized metadata, leading to duplicate orders, unapproved spend, and delayed vendor onboarding.
+                </p>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Existing Workflow Limitations</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Manual routing creates bottlenecks when approvers are unavailable. Finance teams spend hours reconciling PDFs against bank statements without a unified source of truth for committed vs. actual spend.
+                </p>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Operational &amp; Business Risks</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Lack of enforceable approval thresholds exposes the business to unauthorized expenditures, compliance audit failures, and strained vendor relationships due to late payments.
+                </p>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Why Software Is Necessary</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  A purpose-built software system enforces business rules at the database and API layers, guarantees immutable state transitions, and provides real-time visibility into every dollar committed.
+                </p>
+</div>
+</div>
+</div>
+<!-- 4. Requirements Analysis -->
+<div class="pt-4 space-y-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Requirements Analysis</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Functional Requirements -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg text-on-surface">Functional Requirements</span>
+<span class="material-symbols-outlined text-primary">checklist</span>
+</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span>
+<span><strong>Core Workflows:</strong> Requisition creation, multi-stage approval routing, PO issuance, and 3-way invoice matching.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span>
+<span><strong>User Roles:</strong> Granular permissions for Requesters, Department Heads, Procurement Officers, and Finance Admins.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span>
+<span><strong>System Functionality:</strong> Vendor catalog management, budget threshold checks, and automated email/in-app notifications.</span>
+</li>
+</ul>
+</div>
+<!-- Non-Functional Requirements -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg text-on-surface">Non-Functional Requirements</span>
+<span class="material-symbols-outlined text-primary">tune</span>
+</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">verified_user</span>
+<span><strong>Security &amp; Data Integrity:</strong> Strict RBAC, ACID-compliant financial transactions, and tamper-evident audit logs.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">speed</span>
+<span><strong>Performance &amp; Scalability:</strong> Sub-200ms API read responses under concurrent department usage; horizontal stateless scaling.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">build</span>
+<span><strong>Reliability &amp; Maintainability:</strong> Idempotent state mutations, structured logging, and modular domain boundaries.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Development Methodology -->
+<section class="scroll-mt-24 space-y-6" id="methodology">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-full">03</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Development Methodology</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/40 bento-shadow space-y-8">
+<p class="font-body-md text-body-md text-on-surface-variant">
+              An iterative, domain-driven approach was selected over rigid waterfall delivery. Because procurement rules vary across departments, early vertical slices allowed stakeholders to validate approval routing logic before scaling to full vendor and invoice modules.
+            </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-5 rounded-xl bg-surface-container-low border border-outline-variant/30 space-y-2">
+<span class="font-label-sm text-label-sm text-primary">PHASE 01</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">Requirements Gathering</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Mapped existing approval matrices, identified compliance bottlenecks, and defined bounded contexts for Requisitions, Orders, and Vendors.
+                </p>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low border border-outline-variant/30 space-y-2">
+<span class="font-label-sm text-label-sm text-primary">PHASE 02</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">Iterative Development</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Delivered core state machine and RBAC middleware first, followed by UI workflows, notification hooks, and reporting endpoints.
+                </p>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low border border-outline-variant/30 space-y-2">
+<span class="font-label-sm text-label-sm text-primary">PHASE 03</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">Testing &amp; Validation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Executed automated integration suites, concurrency tests on budget deductions, and role-boundary verification before release.
+                </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. System Architecture -->
+<section class="scroll-mt-24 space-y-6" id="architecture">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-full">04</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">System Architecture</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 bento-shadow">
+<div class="rounded-lg overflow-hidden bg-surface-container-low aspect-[16/9]">
+<img class="w-full h-full object-cover" data-alt="A clean, technical system architecture diagram on a pure white background using a minimalist editorial style with cobalt blue (#4054FF) and slate gray vector lines. It illustrates a React SPA client communicating over HTTPS/REST with an API Gateway and Node.js modular monolith, connected to a PostgreSQL primary database, Redis cache, and external ERP/email services, with clear dashed trust boundaries." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxxelA_e9S_0EIhH6FtM1Z5s3InSd7wFCmj-mQkpjA2UeW9Eevm3VUUCwZ_eKntxS2LbMmX9DcDpCxV6xNvigdJGiwme0HbmGz6nFiS4Mrd7JlTq8ljztcHWi1j_Qux29SQmBF2gb2JugU03dx69CmmjDMTTCegMQ1MaN2CXqJlENbxrJNkm9BKGp_9HW4ZQNjqXJnCddepsTEdJZJ-4MOzr99ZCVX1myXC_I0taN8"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-2">
+<h3 class="font-title-md text-title-md text-on-surface">Frontend &amp; API Layer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                React SPA communicates with a stateless Node.js/TypeScript REST API behind a reverse proxy. Schema validation occurs at the edge using Zod.
+              </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-2">
+<h3 class="font-title-md text-title-md text-on-surface">Database &amp; Caching</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                PostgreSQL serves as the single source of truth for relational and financial state. Redis handles session tokens and idempotency keys.
+              </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-2">
+<h3 class="font-title-md text-title-md text-on-surface">Trust Boundaries &amp; Flow</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                External ERP webhooks and SMTP services sit behind isolated adapter interfaces, ensuring internal domain models remain decoupled.
+              </p>
+</div>
+</div>
+</section>
+<!-- 7. Data Architecture & Integration -->
+<section class="scroll-mt-24 space-y-6" id="data-integration">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-full">05</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Data Architecture &amp; Integration</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 bento-shadow">
+<div class="rounded-lg overflow-hidden bg-surface-container-low aspect-[16/9]">
+<img class="w-full h-full object-cover" data-alt="A crisp Entity Relationship Diagram (ERD) on a light-mode white canvas with subtle grid lines, cobalt blue (#4054FF) table headers, and clean monospace typography. It shows normalized database tables for Users, Departments, Requisitions, PurchaseOrders, Vendors, and AuditLogs with clear crow's foot cardinality connectors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8RzynHOKYJvWQ0NvRE0Y5XDDNi0F8COUELgqqJms-yxN5J_9tF8bAMycUAW_8ETSlAui9wsmF9NWvMBtU96GAG76em45xi4Y3DxVxm15Yi9reMcwhMeuvv5adGn3a25oU4y49A3kVS2HQ0ItCYHFis3J-huWZp6fUIBEvZPwMA2caXeIXhTUp09GiECFglKNA_UPD6HA-TZDv4jdG7FA6hbi6nbOhU2X4CL16x7p4"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-2">
+<h3 class="font-title-md text-title-md text-on-surface">Transactional Integrity &amp; Validation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Budget reservations and PO approvals execute within Serializable/Repeatable-Read PostgreSQL transactions with row-level locking to prevent double-spending.
+              </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-2">
+<h3 class="font-title-md text-title-md text-on-surface">API Design &amp; Query Optimization</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Cursor-based pagination for large requisition ledgers, composite indexes on `(department_id, status, created_at)`, and strict DTO projection to avoid over-fetching.
+              </p>
+</div>
+</div>
+</section>
+<!-- 8. Security by Design -->
+<section class="scroll-mt-24 space-y-6" id="security">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-full">06</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Security by Design</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/40 bento-shadow">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="space-y-1.5">
+<p class="font-title-md text-title-md text-on-surface">Threat Modeling</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Mitigated privilege escalation, IDOR on requisition IDs, and replay attacks on approval endpoints.</p>
+</div>
+<div class="space-y-1.5">
+<p class="font-title-md text-title-md text-on-surface">Auth &amp; RBAC</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Short-lived JWTs with HTTP-only refresh cookies and policy-based RBAC middleware on every route.</p>
+</div>
+<div class="space-y-1.5">
+<p class="font-title-md text-title-md text-on-surface">Input &amp; API Security</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Strict payload validation, parameterized queries, TLS 1.3 in transit, and rate limiting on auth routes.</p>
+</div>
+<div class="space-y-1.5">
+<p class="font-title-md text-title-md text-on-surface">Secrets &amp; Auditability</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Environment-injected secrets, append-only audit logs for all state changes, and automated dependency scanning.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. Software Quality & Engineering Decisions -->
+<section class="scroll-mt-24 space-y-6" id="software-quality">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-full">07</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Software Quality &amp; Engineering Decisions</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-3">
+<h3 class="font-title-lg text-title-lg text-on-surface">Modular Monolith over Microservices</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Chose a modular monolith with strict internal module boundaries (Requisitions, Approvals, Vendors) rather than distributed microservices. This eliminated network serialization overhead and simplified ACID transactions across modules.
+              </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-3">
+<h3 class="font-title-lg text-title-lg text-on-surface">Explicit State Machine Pattern</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Modeled requisition lifecycles (`DRAFT → PENDING → APPROVED → ORDERED → RECEIVED`) as an explicit finite state machine, preventing invalid transitions and centralizing side-effect triggers.
+              </p>
+</div>
+</div>
+</section>
+<!-- 10. Implementation & Core Features -->
+<section class="scroll-mt-24 space-y-6" id="implementation">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-full">08</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Implementation &amp; Core Features</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 bento-shadow space-y-3">
+<div class="rounded-lg overflow-hidden bg-surface-container-low aspect-[16/10]">
+<img class="w-full h-full object-cover" data-alt="A clean UI screenshot of a multi-tier purchase approval workflow screen in light mode. White cards on a soft gray background show an approval timeline with cobalt blue (#4054FF) active step indicators, budget impact summary, and approve/reject action buttons." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR3r0XRlTBKKpNYilZxjdN5TFhb5BcEgkr5qOzph4eA4g9aJBgyCFPvw39qO478MAmzoMzPl9ohqvZY6if26SAQ1K7oQVV2IIhEcVtgjJ21vYPbnoqvWZgOC9NTEPbIX7QJcuS_pM4BRDZAKJNpibMx73zZ-LXw14bqTO99FgpnrpYyxJTEHFEB0wy3fJk8g4DE6ZFjlo4XyH4haT6hqP-2b2N3nBn0rOhQ92q40yO"/>
+</div>
+<div class="px-2 pb-2">
+<h3 class="font-title-md text-title-md text-on-surface">Dynamic Approval Routing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Automatically routes requisitions to department heads or finance controllers based on configurable spend thresholds.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/40 bento-shadow space-y-3">
+<div class="rounded-lg overflow-hidden bg-surface-container-low aspect-[16/10]">
+<img class="w-full h-full object-cover" data-alt="A minimalist editorial UI view of an immutable Audit Log and Vendor Ledger table in light mode. Crisp monospace timestamps, user role badges, and state transition diffs are rendered on a pure white surface with subtle 1px borders and cobalt blue highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4pLGThQH8v-x2DOucYhzYGYxSZoYLu3n5-Jw8gF5huAb9ztMKipHjCUFw-lElxXXjmtUlxjGkFZx23YiFkMIUKRvgv4vAwqyiAGcvDT_uulM5bx9WNMWODj_4_vUxdCoKqg_mr6e2rcqa2RF4MDpPymLFH4mI_2Tr9QgW7P1f-i8X_jxU1n4YDWzP9KOsz-rTfBg5S5HiVGDOsKQDvhkp2OdP-E_XfYgL-4LNSUUp"/>
+</div>
+<div class="px-2 pb-2">
+<h3 class="font-title-md text-title-md text-on-surface">Immutable Audit Trail</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Records every actor, timestamp, and before/after state diff for compliance and financial reconciliation.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 11. Testing & Validation -->
+<section class="scroll-mt-24 space-y-6" id="testing">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-full">09</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Testing &amp; Validation</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="space-y-1.5">
+<span class="font-label-sm text-label-sm text-primary">UNIT &amp; INTEGRATION</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Verified state machine transitions, tax/discount calculations, and API contract schemas against a containerized PostgreSQL instance.
+                </p>
+</div>
+<div class="space-y-1.5">
+<span class="font-label-sm text-label-sm text-primary">SECURITY &amp; DATA INTEGRITY</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Tested role-boundary enforcement across all endpoints and simulated concurrent approval requests to verify row-locking behavior.
+                </p>
+</div>
+<div class="space-y-1.5">
+<span class="font-label-sm text-label-sm text-primary">PERFORMANCE &amp; RELIABILITY</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Validated query plans for paginated ledgers and confirmed graceful degradation when external notification adapters are unavailable.
+                </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 12. Outcomes, Limitations & Lessons Learned -->
+<section class="scroll-mt-24 space-y-6" id="outcomes">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-full">10</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Outcomes, Limitations &amp; Lessons Learned</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-3">
+<h3 class="font-title-lg text-title-lg text-on-surface">Illustrative Outcomes</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Demonstrates a cohesive, auditable procurement lifecycle that eliminates spreadsheet fragmentation and enforces budget guardrails prior to PO issuance.
+              </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-3">
+<h3 class="font-title-lg text-title-lg text-on-surface">Known Limitations &amp; Risks</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                As a reference architecture, multi-currency FX conversion and live ERP two-way sync are stubbed behind adapter interfaces.
+              </p>
+</div>
+<div class="md:col-span-2 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 bento-shadow space-y-3">
+<h3 class="font-title-lg text-title-lg text-on-surface">Lessons Learned &amp; Future Improvements</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Modeling approval workflows as data-driven state machines early prevented brittle conditional logic. Future iterations would introduce an event outbox pattern for reliable async ERP synchronization and automated OCR invoice extraction.
+              </p>
+</div>
+</div>
+</section>
+<!-- 13. Project Navigation -->
+<section class="pt-8 border-t border-outline-variant/40">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+<a class="inline-flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to All Projects</span>
+</a>
+<div class="flex items-center gap-6">
+<a class="inline-flex items-center gap-2 font-title-md text-title-md text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+<span>Previous Project</span>
+</a>
+<a class="inline-flex items-center gap-2 font-title-md text-title-md text-primary hover:text-primary-container transition-colors" href="#">
+<span>Next Project</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-inverse-surface">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-8 gap-4">
+<div class="flex items-center gap-4">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">andre.</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant">© 2025 Andre. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap items-center gap-6">
+<a class="font-body-md text-body-md text-primary dark:text-inverse-primary font-semibold hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Portfolio</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Experience</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">About Me &amp; Expertise</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Contact</a>
+</div>
+</div>
+</footer>
+<!-- Lightweight TOC Active State Script -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tocLinks = document.querySelectorAll(".toc-link");
+      const sections = Array.from(tocLinks).map(link => document.getElementById(link.dataset.toc)).filter(Boolean);
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            tocLinks.forEach(link => {
+              if (link.dataset.toc === id) {
+                link.classList.add("text-primary", "bg-primary-fixed/40", "font-semibold");
+                link.classList.remove("text-on-surface-variant");
+              } else {
+                link.classList.remove("text-primary", "bg-primary-fixed/40", "font-semibold");
+                link.classList.add("text-on-surface-variant");
+              }
+            });
+          }
+        });
+      }, { rootMargin: "-20% 0px -65% 0px" });
+
+      sections.forEach(section => observer.observe(section));
+    });
+  </script>
+</body></html>

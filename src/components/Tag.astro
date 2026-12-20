@@ -3,8 +3,11 @@ import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'span'> {
   as?: 'span' | 'li';
-  /** outline: Projects tags (border, 30 px tall). plain: Experience tags (no border, 24 px tall). */
-  variant?: 'outline' | 'plain';
+  /**
+   * outline: Projects tags (border, 30 px tall). plain: Experience tags (no border, 24 px tall).
+   * highlight: Engineering Highlights (accent tint, 30 px tall), so they read apart from the stack tags.
+   */
+  variant?: 'outline' | 'plain' | 'highlight';
 }
 
 const { as: Element = 'span', variant = 'outline', class: className, ...rest } = Astro.props;
@@ -12,9 +15,12 @@ const { as: Element = 'span', variant = 'outline', class: className, ...rest } =
 
 <Element
   class:list={[
-    'inline-flex items-center rounded-full bg-white px-3',
-    variant === 'outline' ? 'border border-border/40 py-1.5' : 'py-1',
-    'font-mono text-label-sm font-medium text-ink-muted',
+    'inline-flex items-center rounded-full px-3 font-mono text-label-sm font-medium',
+    {
+      'border border-border/40 bg-white py-1.5 text-ink-muted': variant === 'outline',
+      'bg-white py-1 text-ink-muted': variant === 'plain',
+      'border border-accent/20 bg-accent-soft/40 py-1.5 text-accent': variant === 'highlight',
+    },
     className,
   ]}
   {...rest}

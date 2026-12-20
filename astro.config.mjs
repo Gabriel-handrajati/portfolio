@@ -28,6 +28,9 @@ const fontsourceLatin = (pkg, weights) => ({
 export default defineConfig({
   redirects: { '/proyek': '/projects' },
   vite: { plugins: [tailwindcss()] },
+  // Case study code blocks. The default github-dark renders comments at about 3:1;
+  // every token colour of github-light-default is at least 4.5:1 on its white background.
+  markdown: { shikiConfig: { theme: 'github-light-default' } },
   fonts: [
     {
       name: 'Space Grotesk',

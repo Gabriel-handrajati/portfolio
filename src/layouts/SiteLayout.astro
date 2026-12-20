@@ -8,9 +8,13 @@ interface Props {
   title: string;
   description: string;
   home?: boolean;
+  /** Open Graph type: article for case studies. */
+  type?: 'website' | 'article';
+  /** Keeps a page out of search results (development fixtures). */
+  noindex?: boolean;
 }
 
-const { title, description, home = false } = Astro.props;
+const { title, description, home = false, type = 'website', noindex = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,6 +23,10 @@ const { title, description, home = false } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <link rel="icon" href="data:," />
     <title>{title}</title>
     <script is:inline>

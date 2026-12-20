@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Tag from './Tag.astro';
+
+interface Props extends HTMLAttributes<'div'> {
+  /** Unique on the page: it links the visible label to the list. */
+  id: string;
+  label: string;
+  items: string[];
+  variant?: 'outline' | 'highlight';
+  /** Keeps the label for screen readers only (the home page stack has no visible label). */
+  hideLabel?: boolean;
+  listClass?: string;
+}
+
+const { id, label, items, variant = 'outline', hideLabel = false, listClass, class: className, ...rest } = Astro.props;
+---
+
+{items.length > 0 && (
+  <div class:list={['flex flex-col gap-2', className]} {...rest}>
+    {!hideLabel && <p id={id} class="font-mono text-label-sm font-medium text-ink-muted uppercase">{label}</p>}
+    <ul
+      role="list"
+      aria-labelledby={hideLabel ? undefined : id}
+      aria-label={hideLabel ? label : undefined}
+      class:list={['flex flex-wrap gap-2', listClass]}
+    >
+      {items.map((item) => <Tag as="li" variant={variant}>{item}</Tag>)}
+    </ul>
+  </div>
+)}

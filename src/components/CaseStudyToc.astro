@@ -1,0 +1,88 @@
+---
+interface Props {
+  items: { slug: string; text: string; number: string }[];
+  /** sidebar: sticky card from 1024 px. disclosure: native collapsible list below 1024 px. */
+  variant: 'sidebar' | 'disclosure';
+}
+
+const { items, variant } = Astro.props;
+const labelId = `toc-label-${variant}`;
+const linkClass =
+  'grid min-h-11 grid-cols-[auto_1fr] content-center items-baseline gap-x-2 rounded-sm px-3 py-2 font-mono text-label font-medium text-ink-muted transition-colors duration-150 hover:bg-surface-1 hover:text-ink aria-[current=true]:bg-accent-soft/40 aria-[current=true]:font-semibold aria-[current=true]:text-accent';
+---
+
+{variant === 'sidebar' ? (
+  <nav aria-labelledby={labelId} data-toc class="rounded-lg border border-border/30 bg-white p-4 shadow-sm">
+    <p id={labelId} class="mb-2 px-3 font-mono text-label-sm font-medium text-ink-muted uppercase">Case Study Index</p>
+    <ol role="list" class="grid gap-0.5">
+      {items.map(({ slug, text, number }) => (
+        <li>
+          <a href={`#${slug}`} class={linkClass}>
+            <span>{number}.</span>
+            <span>{text}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+) : (
+  <details data-toc class="group rounded-lg border border-border/30 bg-white shadow-sm">
+    <summary class="flex min-h-12 items-center justify-between gap-3 rounded-lg px-4 font-mono text-label font-medium text-ink [&::-webkit-details-marker]:hidden">
+      <span id={labelId}>Case Study Index</span>
+      <span aria-hidden="true" class="text-ink-muted group-open:hidden">Show</span>
+      <span aria-hidden="true" class="hidden text-ink-muted group-open:inline">Hide</span>
+    </summary>
+    <nav aria-labelledby={labelId} class="border-t border-border/30 p-2">
+      <ol role="list" class="grid gap-0.5">
+        {items.map(({ slug, text, number }) => (
+          <li>
+            <a href={`#${slug}`} class={linkClass}>
+              <span>{number}.</span>
+              <span>{text}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </details>
+)}
+
+<script>
+  // Progressive enhancement: without JS the index is a plain list of links.
+  const indexes = document.querySelectorAll<HTMLElement>('[data-toc]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a[href^="#"]')];
+  const ids = [...new Set(links.map((link) => decodeURIComponent(link.hash.slice(1))))];
+  const headings = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
+  const setActive = (index: number) => {
+    const id = headings[index]?.id;
+    links.forEach((link) => {
+      if (id && decodeURIComponent(link.hash.slice(1)) === id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  // The observer fires when a heading enters or leaves the band from just under the sticky nav
+  // to 40% of the viewport. The current section is the topmost heading inside the band or,
+  // with none inside, the last heading already scrolled above it.
+  const bandTop = 72;
+  if ('IntersectionObserver' in window && headings.length > 0) {
+    const observer = new IntersectionObserver(
+      () => {
+        const tops = headings.map((heading) => heading.getBoundingClientRect().top);
+        const inBand = tops.findIndex((top) => top >= bandTop && top <= innerHeight * 0.4);
+        const above = tops.findLastIndex((top) => top < bandTop);
+        setActive(inBand >= 0 ? inBand : above);
+      },
+      { rootMargin: `-${bandTop}px 0px -60% 0px` },
+    );
+    headings.forEach((heading) => observer.observe(heading));
+  }
+
+  // The collapsible index closes after a jump, so the section is not hidden behind it.
+  indexes.forEach((index) => {
+    if (!(index instanceof HTMLDetailsElement)) return;
+    index.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) index.open = false;
+    });
+  });
+</script>

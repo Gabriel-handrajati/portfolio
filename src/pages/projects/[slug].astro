@@ -1,0 +1,190 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BackLink from '../../components/BackLink.astro';
+import Button from '../../components/Button.astro';
+import Card from '../../components/Card.astro';
+import CaseStudyToc from '../../components/CaseStudyToc.astro';
+import TagGroup from '../../components/TagGroup.astro';
+import { profile } from '../../data/profile';
+import { caseStudyHref, getCaseStudies, primaryCategoryLabel } from '../../data/projects';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+  const caseStudies = await getCaseStudies();
+
+  return caseStudies.map(({ project, previous, next }) => ({
+    params: { slug: project.id },
+    props: { project, previous, next },
+  }));
+}
+
+const { project, previous, next } = Astro.props;
+const { id, data } = project;
+const { Content, headings } = await render(project);
+
+const overviewId = 'project-overview';
+const overviewLabels = {
+  objective: 'Objective',
+  users: 'Target Users',
+  scope: 'Scope',
+  methodology: 'Methodology',
+  focus: 'Engineering Focus',
+} as const;
+const overview = (Object.keys(overviewLabels) as (keyof typeof overviewLabels)[])
+  .filter((key) => data.overview?.[key])
+  .map((key) => ({ label: overviewLabels[key], text: data.overview![key]! }));
+
+// The body is the case study. Fail the build instead of publishing an empty or broken page.
+const sections = headings.filter(({ depth }) => depth === 2);
+if (!project.body?.trim()) throw new Error(`Case study "${id}": caseStudy is true but the Markdown body is empty.`);
+if (headings.some(({ depth }) => depth === 1)) {
+  throw new Error(`Case study "${id}": use ## for sections. The page title is the only h1.`);
+}
+if (sections.length === 0) throw new Error(`Case study "${id}": add at least one ## section.`);
+if (headings.some(({ slug }) => slug === overviewId)) {
+  throw new Error(`Case study "${id}": the heading id "${overviewId}" is reserved for the overview.`);
+}
+
+const tocItems = [
+  ...(overview.length > 0 ? [{ slug: overviewId, text: 'Project Overview' }] : []),
+  ...sections.map(({ slug, text }) => ({ slug, text })),
+].map((item, index) => ({ ...item, number: String(index + 1).padStart(2, '0') }));
+
+// Two cards fill the first row as in Stitch, three fill the second row.
+const overviewSpan = (index: number) => {
+  const firstRow = Math.min(overview.length, 2);
+  if (index < firstRow) return firstRow === 1 ? 'md:col-span-6' : 'md:col-span-3';
+  const rest = overview.length - firstRow;
+  return rest === 1 ? 'md:col-span-6' : rest === 2 ? 'md:col-span-3' : 'md:col-span-2';
+};
+
+const category = primaryCategoryLabel(data);
+const title = `${data.title} Case Study | ${profile.name ?? 'Portfolio'}`;
+---
+
+<SiteLayout title={title} description={data.summary} type="article" noindex={data.fixture}>
+  <div class="container-page pt-6 pb-12 md:pt-12 md:pb-24">
+    {data.fixture && (
+      <p role="note" class="mb-6 rounded-sm border border-ink/30 bg-surface-2 px-4 py-3 text-body-sm text-ink">
+        <strong class="font-semibold">Development fixture: test data.</strong> This page exists only in fixture builds
+        to test the case study layout. Its content is not a real project.
+      </p>
+    )}
+
+    <div class="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-16">
+      <aside class="hidden lg:block">
+        <div class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto">
+          <CaseStudyToc items={tocItems} variant="sidebar" />
+        </div>
+      </aside>
+
+      <article class="min-w-0">
+        <header class="flex flex-col items-start">
+          <BackLink href="/projects" class="-mt-2.5">Back to All Projects</BackLink>
+
+          <p class="mt-4 font-mono text-label-sm font-medium text-accent uppercase md:mt-6 md:text-label">
+            Case Study / {category}
+            {data.year && <> / <time datetime={String(data.year)}>{data.year}</time></>}
+          </p>
+          <h1 class="mt-3 text-h1 text-ink md:mt-4">{data.title}</h1>
+          <p class="mt-4 max-w-3xl text-body text-ink-muted md:mt-5 md:text-body-lg">{data.summary}</p>
+
+          <div class:list={['mt-8 grid w-full gap-4 md:gap-6', data.highlights.length > 0 && 'md:grid-cols-2']}>
+            {data.highlights.length > 0 && (
+              <Card class="p-5 lg:p-6">
+                <TagGroup id={`${id}-hero-highlights`} label="Engineering Highlights" items={data.highlights} variant="highlight" class="gap-3" />
+              </Card>
+            )}
+            <Card class="p-5 lg:p-6">
+              <TagGroup id={`${id}-hero-stack`} label="Technology Stack" items={data.stack} class="gap-3" />
+            </Card>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
+            {data.demo && (
+              <Button href={data.demo} icon="arrow-up-right">
+                Live Demo<span class="sr-only">: {data.title}</span>
+              </Button>
+            )}
+            {data.github ? (
+              <Button href={data.github} variant="secondary" icon="code">
+                GitHub Repository<span class="sr-only">: {data.title}</span>
+              </Button>
+            ) : (
+              // TODO: placeholder by owner decision. Becomes a link once `github` is set in the project file.
+              <Button variant="secondary" icon="code" aria-disabled="true">
+                GitHub Repository<span class="sr-only">: {data.title} (link coming soon)</span>
+              </Button>
+            )}
+          </div>
+
+          <div class="mt-8 w-full overflow-hidden rounded-lg border border-border/30 bg-white p-3 shadow-md md:mt-10">
+            <Image
+              src={data.visual}
+              alt={data.visualAlt}
+              widths={[400, 512, 800, 1024]}
+              sizes="(min-width: 1280px) 880px, (min-width: 1024px) 70vw, 100vw"
+              loading="eager"
+              fetchpriority="high"
+              class="block aspect-video w-full rounded-sm object-cover"
+            />
+          </div>
+        </header>
+
+        <div class="mt-8 lg:hidden">
+          <CaseStudyToc items={tocItems} variant="disclosure" />
+        </div>
+
+        <div class="mt-16 md:mt-24">
+          {overview.length > 0 && (
+            <section aria-labelledby={overviewId} class="mb-16">
+              <h2 id={overviewId} class="case-heading mb-6">
+                <span class="case-heading-number" aria-hidden="true">01</span>
+                Project Overview
+              </h2>
+              <dl class="grid gap-4 md:grid-cols-6 md:gap-6">
+                {overview.map(({ label, text }, index) => (
+                  <Card class:list={['p-5 lg:p-6', overviewSpan(index)]}>
+                    <dt class="font-mono text-label-sm font-medium text-ink-muted uppercase">{label}</dt>
+                    <dd class="mt-2 text-body-sm text-ink">{text}</dd>
+                  </Card>
+                ))}
+              </dl>
+            </section>
+          )}
+
+          <div class="prose-case-study" style={`--case-section-start: ${overview.length > 0 ? 1 : 0}`}>
+            <Content />
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <nav aria-label="Case studies" class="mt-16 border-t border-border/50 pt-8 md:mt-24 lg:ml-[calc(15rem+3rem)] xl:ml-[calc(16rem+4rem)]">
+      {(previous || next) && (
+        <ul role="list" class="grid gap-4 md:grid-cols-2 md:gap-6">
+          {previous && (
+            <li>
+              <a href={caseStudyHref(previous.id)} rel="prev" class="flex min-h-11 flex-col gap-1 rounded-lg border border-border/30 bg-white p-5 hover:border-accent/40">
+                <span class="font-mono text-label-sm font-medium text-ink-muted uppercase">Previous case study</span>
+                <span class="font-display text-h4 font-bold text-ink">{previous.data.title}</span>
+              </a>
+            </li>
+          )}
+          {next && (
+            <li class="md:col-start-2">
+              <a href={caseStudyHref(next.id)} rel="next" class="flex min-h-11 flex-col gap-1 rounded-lg border border-border/30 bg-white p-5 hover:border-accent/40 md:items-end md:text-right">
+                <span class="font-mono text-label-sm font-medium text-ink-muted uppercase">Next case study</span>
+                <span class="font-display text-h4 font-bold text-ink">{next.data.title}</span>
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
+      <p class:list={['flex justify-center', (previous || next) && 'mt-8']}>
+        <BackLink href="/projects">Back to All Projects</BackLink>
+      </p>
+    </nav>
+  </div>
+</SiteLayout>

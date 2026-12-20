@@ -21,6 +21,7 @@ Tahapan implementasi website portfolio sesuai [DESIGN.md](DESIGN.md). Kerjakan b
 | 6. Contact & 7. Footer | Selesai | Dikerjakan bersama atas permintaan pemilik. `ContactSection.astro`, `SiteFooter.astro`, data di `profile.contact`, `profile.email`, `profile.socials`, link section di `src/data/navigation.ts`. Email, tombol Contact, dan link sosial masih placeholder tanpa link 404 |
 | Animasi | Selesai | Di luar Figma, ditambahkan atas permintaan pemilik. Scroll reveal dan stagger lewat `data-reveal`, detail di DESIGN.md bagian "Animasi". Smooth scroll native dengan `scroll-padding-top` 80 px |
 | All Projects | Selesai | Di luar Figma, acuan Stitch. Halaman `/projects` dengan filter kategori, tombol "See All Projects", dan redirect `/proyek` ke `/projects`. Detail di DESIGN.md |
+| Engineering Portfolio | Selesai | Acuan Stitch terbaru. Kategori engineering (`categories`), Engineering Highlights, "View Case Study" di kartu, halaman `/projects/[slug]` dengan TOC, dan development fixtures. Ketiga proyek placeholder memakai `caseStudy: true` dengan kerangka case study bertanda `[PLACEHOLDER]` sampai isi asli tersedia. Detail di DESIGN.md bagian "Engineering Portfolio" |
 | 8 | Belum | |
 
 ## Pertanyaan terbuka
@@ -29,7 +30,8 @@ Jawab sebelum fase yang terkait dimulai.
 
 1. ~~Bahasa konten~~ Dijawab: bahasa Inggris, `lang="en"`. Copy berbahasa Indonesia yang tersisa di section lain diganti saat fase section itu dikerjakan.
 2. ~~Halaman `/proyek` (arsip semua proyek) tidak ada di Figma. Dipertahankan atau dihapus?~~ Dijawab: diganti `/projects` dengan desain Stitch. `/proyek` dialihkan ke sana.
-3. Isi nyata (proyek, pengalaman, pendidikan, kontak): pakai copy Figma atau data asli pemilik? Copy Figma hanya dipakai sebagai placeholder jika disetujui.
+3. Isi nyata (proyek, pengalaman, pendidikan, kontak): pakai copy Figma atau data asli pemilik? Copy Figma hanya dipakai sebagai placeholder jika disetujui. Untuk proyek: Engineering Highlights, overview, isi case study, tahun, dan kategori final menunggu data asli.
+4. Domain produksi: dibutuhkan untuk `site`, canonical URL, dan `og:image` absolut (ditunda).
 
 ## Aturan umum setiap fase
 
@@ -108,6 +110,28 @@ Acceptance criteria:
 - Ikon GitHub dan LinkedIn punya nama aksesibel (`aria-label`).
 - "Back to top" mengarah ke `#atas`.
 - ~~Link sosial hanya tampil jika URL-nya ada di `profile`.~~ Diubah atas keputusan pemilik: link sosial tetap tampil sebagai placeholder sampai URL diisi di `profile.socials`.
+
+## Fase Engineering Portfolio (selesai)
+
+Acuan: Stitch `Homepage`, `AllProjectsDesktop`, `AllProjectsMobile`, `CaseStudyDesktop`, `CaseStudyMobile`.
+
+- Kategori dari `CATEGORY_IDS` (`src/data/project-categories.ts`), dipakai schema, kartu, dan filter. Kategori pertama adalah label kartu.
+- Kartu: Engineering Highlights (jika ada) dan Technology Stack terpisah, aksi "View Case Study" dan "GitHub Repository". Placeholder aksesibel jika tujuan belum ada.
+- `/projects/[slug]` hanya untuk `caseStudy: true`. Body Markdown wajib berisi minimal satu `##` dan tanpa `#`.
+- TOC sticky mulai 1024 px, `<details>` di bawahnya, indikator aktif dengan IntersectionObserver.
+- Fixture hanya dimuat dengan `PORTFOLIO_FIXTURES=true` dan tidak pernah masuk homepage, archive, atau jumlah proyek.
+
+Acceptance criteria (terpenuhi):
+
+- Build normal lolos dan tidak berisi fixture. Build fixture lolos.
+- Schema menolak kategori tidak dikenal, field tak dikenal, URL non-https, dan case study tanpa isi.
+- Tidak ada overflow horizontal di 360, 375, 768, 1024, dan 1280 px. Keyboard, no-JS, dan reduced motion berfungsi.
+
+Sisa pekerjaan:
+
+- Isi data asli proyek dan case study pertama (lihat pertanyaan terbuka 3).
+- `site`, canonical, dan `og:image` setelah domain ada (pertanyaan terbuka 4).
+- Pertimbangkan `@astrojs/check` (dependency baru, perlu persetujuan) untuk type checking file `.astro`.
 
 ## Fase 8: Finalisasi
 

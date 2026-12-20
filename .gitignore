@@ -1,5 +1,7 @@
 # build output
 dist/
+# fixture build output (README: Development fixtures)
+.fixture-dist/
 # generated types
 .astro/
 

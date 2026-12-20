@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
+import { caseStudyHref, primaryCategoryLabel, type Project } from '../data/projects';
 import Button from './Button.astro';
-import Tag from './Tag.astro';
+import TagGroup from './TagGroup.astro';
 
 interface Props {
-  project: CollectionEntry<'projects'>['data'];
+  project: Project;
   /** 1-based position, shown as "01", "02", ... */
   number: number;
   /** Side of the mockup from 1024 px. Below that the mockup is always on top. */
@@ -19,13 +19,15 @@ interface Props {
   heading?: 'h2' | 'h3';
 }
 
-const { project, number, imagePosition = 'left', layout = 'feature', heading: Heading = 'h3' } = Astro.props;
+const { project: entry, number, imagePosition = 'left', layout = 'feature', heading: Heading = 'h3' } = Astro.props;
+const { id, data: project } = entry;
 const isGrid = layout === 'grid';
 const imageRight = imagePosition === 'right';
 const revealText = isGrid ? undefined : 'up';
-const demoStyle = isGrid
+const category = primaryCategoryLabel(project);
+const caseStudyStyle = isGrid
   ? ({ variant: 'text', icon: 'arrow-right', class: 'text-accent!' } as const)
-  : ({ icon: 'arrow-up-right' } as const);
+  : ({ icon: 'arrow-right' } as const);
 // Small mono text keeps both links on one row inside a 360 px wide card.
 const githubStyle = isGrid
   ? ({ icon: 'code', class: 'font-mono! text-label-sm! font-medium! text-ink-muted! hover:text-ink! lg:text-label!' } as const)
@@ -58,13 +60,13 @@ const githubStyle = isGrid
   >
     {isGrid ? (
       <p class="font-mono text-label-sm font-medium text-accent uppercase">
-        {String(number).padStart(2, '0')} / {project.category}
+        {String(number).padStart(2, '0')} / {category}
       </p>
     ) : (
       <p data-reveal="up" class="flex items-center gap-3">
         <span class="font-mono text-label font-medium text-accent">{String(number).padStart(2, '0')}</span>
         <span aria-hidden="true" class="h-px w-8 bg-border"></span>
-        <span class="font-mono text-label-sm font-medium text-ink-muted">{project.category}</span>
+        <span class="font-mono text-label-sm font-medium text-ink-muted">{category}</span>
       </p>
     )}
 
@@ -72,9 +74,25 @@ const githubStyle = isGrid
 
     <p data-reveal={revealText} class="text-body-sm text-ink-muted">{project.summary}</p>
 
-    <ul data-reveal={revealText} class:list={['flex flex-wrap gap-2', isGrid ? 'pt-2.5 pb-3.5' : 'pt-1']} role="list" aria-label="Tech stack">
-      {project.stack.map((item) => <Tag as="li">{item}</Tag>)}
-    </ul>
+    {/* Highlights are hidden while a project has none; no highlight is made up. */}
+    <TagGroup
+      id={`${id}-highlights`}
+      label="Engineering Highlights"
+      items={project.highlights}
+      variant="highlight"
+      data-reveal={revealText}
+      class={isGrid ? 'pt-2.5' : 'pt-1'}
+    />
+
+    {/* The home page stack keeps the Figma look (no visible label); the archive labels it as in Stitch. */}
+    <TagGroup
+      id={`${id}-stack`}
+      label="Technology Stack"
+      items={project.stack}
+      hideLabel={!isGrid}
+      data-reveal={revealText}
+      class={isGrid ? 'pt-2.5 pb-3.5' : 'pt-1'}
+    />
 
     <div
       data-reveal={revealText}
@@ -82,14 +100,14 @@ const githubStyle = isGrid
         ? 'mt-auto -mb-2.5 flex flex-wrap items-center justify-between gap-x-3 border-t border-border/30 pt-2'
         : 'flex flex-wrap items-center gap-x-6 gap-y-2 pt-3'}
     >
-      {project.demo ? (
-        <Button href={project.demo} {...demoStyle}>
-          View Project<span class="sr-only">: {project.title}</span>
+      {project.caseStudy ? (
+        <Button href={caseStudyHref(id)} {...caseStudyStyle}>
+          View Case Study<span class="sr-only">: {project.title}</span>
         </Button>
       ) : (
-        // TODO: placeholder by owner decision. Becomes a link once `demo` is set in the project file.
-        <Button {...demoStyle} aria-disabled="true">
-          View Project<span class="sr-only">: {project.title} (link coming soon)</span>
+        // TODO: placeholder by owner decision. Becomes a link once the project file sets caseStudy: true.
+        <Button {...caseStudyStyle} aria-disabled="true">
+          View Case Study<span class="sr-only">: {project.title} (case study coming soon)</span>
         </Button>
       )}
       {project.github ? (

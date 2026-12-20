@@ -181,6 +181,204 @@
   }
 
   /*
+   * Case study section headings: a number pill before each h2 (Stitch).
+   * The number is visual only; the alt text after "/" keeps it out of screen readers,
+   * and browsers without that syntax fall back to the first declaration.
+   */
+  .case-heading,
+  .prose-case-study h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.75rem;
+    row-gap: 0.5rem;
+    color: var(--color-ink);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .case-heading-number,
+  .prose-case-study h2::before {
+    flex-shrink: 0;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--color-accent-soft) 50%, transparent);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: 500;
+    line-height: var(--text-label-sm--line-height);
+    letter-spacing: var(--text-label-sm--letter-spacing);
+  }
+
+  /* Case study body (trusted Markdown written by the site owner). */
+  .prose-case-study {
+    counter-reset: case-section var(--case-section-start, 0);
+    color: var(--color-ink-muted);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+
+    & > * {
+      max-width: 48rem;
+    }
+
+    & > * + * {
+      margin-top: 1.25rem;
+    }
+
+    & h2 {
+      counter-increment: case-section;
+      max-width: none;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    & h2::before {
+      content: counter(case-section, decimal-leading-zero);
+      content: counter(case-section, decimal-leading-zero) / '';
+    }
+
+    & > :first-child {
+      margin-top: 0;
+    }
+
+    & h3 {
+      margin-top: 2.5rem;
+      color: var(--color-ink);
+      font-size: var(--text-h4);
+      line-height: var(--text-h4--line-height);
+      letter-spacing: var(--text-h4--letter-spacing);
+    }
+
+    & h4 {
+      margin-top: 2rem;
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-body-lg);
+      font-weight: 600;
+      line-height: var(--text-body-lg--line-height);
+    }
+
+    & h3 + *,
+    & h4 + * {
+      margin-top: 0.75rem;
+    }
+
+    & h2 + * {
+      margin-top: 0;
+    }
+
+    & strong {
+      color: var(--color-ink);
+      font-weight: 600;
+    }
+
+    & a {
+      color: var(--color-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    & a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    & ul,
+    & ol {
+      display: grid;
+      gap: 0.5rem;
+      padding-left: 1.25rem;
+    }
+
+    & ul {
+      list-style: disc;
+    }
+
+    & ol {
+      list-style: decimal;
+    }
+
+    & li::marker {
+      color: var(--color-accent);
+    }
+
+    & li > ul,
+    & li > ol {
+      margin-top: 0.5rem;
+    }
+
+    & blockquote {
+      padding-left: 1rem;
+      border-left: 2px solid var(--color-border);
+      color: var(--color-ink);
+    }
+
+    & hr {
+      border-color: color-mix(in srgb, var(--color-border) 50%, transparent);
+    }
+
+    & :not(pre) > code {
+      padding: 0.125rem 0.375rem;
+      border-radius: 0.25rem;
+      background-color: var(--color-surface-2);
+      color: var(--color-ink);
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      overflow-wrap: anywhere;
+    }
+
+    /* Shiki sets the colours and overflow-x: auto inline, and makes the block focusable. */
+    & pre {
+      max-width: 100%;
+      padding: 1rem 1.25rem;
+      border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      line-height: 1.6;
+    }
+
+    /* Tables keep their native semantics: cells wrap instead of the table scrolling. */
+    & table {
+      width: 100%;
+      max-width: none;
+      border-collapse: collapse;
+
+      /* On phones the columns share the width, so a long token wraps instead of widening the table. */
+      @media (width < 48rem) {
+        table-layout: fixed;
+      }
+      font-size: var(--text-body-sm);
+      line-height: var(--text-body-sm--line-height);
+    }
+
+    & th,
+    & td {
+      padding: 0.625rem 0.75rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    & th {
+      color: var(--color-ink);
+      font-weight: 600;
+      border-bottom-color: var(--color-border);
+    }
+
+    /* Shown at their own size up to the column width, so a narrow diagram is not blown up. */
+    & img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid color-mix(in srgb, var(--color-border) 30%, transparent);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-white);
+    }
+  }
+
+  /*
    * Scroll reveal (owner decision, see DESIGN.md "Animasi").
    * Content is hidden only while html.reveal is set, which the layout adds
    * when JS runs, IntersectionObserver exists, and motion is allowed.

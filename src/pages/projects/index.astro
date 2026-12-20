@@ -1,15 +1,15 @@
 ---
-import Icon from '../components/Icon.astro';
-import ProjectList from '../components/ProjectList.astro';
-import { profile } from '../data/profile';
-import { getProjectFilters, getProjects } from '../data/projects';
-import SiteLayout from '../layouts/SiteLayout.astro';
+import BackLink from '../../components/BackLink.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { profile } from '../../data/profile';
+import { getProjectCategories, getProjects } from '../../data/projects';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 
 const projects = await getProjects();
-const filters = [{ id: 'all', label: 'All Projects' }, ...getProjectFilters(projects)];
+const filters = [{ id: 'all', label: 'All Projects' }, ...getProjectCategories(projects)];
 const title = `All Projects | ${profile.name ?? 'Portfolio'}`;
 const intro =
-  "A collection of projects I've built, explored, and experimented with across software engineering, AI, and digital product development.";
+  'A collection of problem-driven software projects exploring system architecture, security, software quality, performance, and efficient data management.';
 const count = `${String(projects.length).padStart(2, '0')} ${projects.length === 1 ? 'Project' : 'Projects'}`;
 ---
 
@@ -17,7 +17,7 @@ const count = `${String(projects.length).padStart(2, '0')} ${projects.length ===
   <div class="container-page pt-6 pb-12 md:pt-12 md:pb-24">
     <header class="grid grid-cols-[1fr_auto] items-center gap-x-4">
       <p data-reveal="up" class="mb-2 font-mono text-label-sm font-medium text-accent md:col-span-2 md:mb-3 md:text-label">
-        MY WORK / PROJECT ARCHIVE
+        MY WORK / ENGINEERING PORTFOLIO
       </p>
       <h1 data-reveal="up" class="col-span-2 mb-3 text-h1 text-ink md:mb-5">All Projects.</h1>
       <p data-reveal="up" class="col-span-2 max-w-2xl text-body-sm text-ink-muted md:col-span-1 md:text-body-lg">{intro}</p>
@@ -58,13 +58,7 @@ const count = `${String(projects.length).padStart(2, '0')} ${projects.length ===
     </div>
 
     <p class="mt-10 flex justify-center md:mt-16">
-      <a
-        href="/"
-        class="inline-flex min-h-11 items-center gap-2 font-mono text-label font-medium text-ink-muted underline-offset-4 hover:text-accent hover:underline"
-      >
-        <Icon name="arrow-right" size={16} class="shrink-0 rotate-180" />
-        Back to Homepage
-      </a>
+      <BackLink href="/">Back to Homepage</BackLink>
     </p>
   </div>
 </SiteLayout>
@@ -78,7 +72,7 @@ const count = `${String(projects.length).padStart(2, '0')} ${projects.length ===
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('#project-filters button');
-  const items = document.querySelectorAll<HTMLElement>('#project-list [data-filters]');
+  const items = document.querySelectorAll<HTMLElement>('#project-list [data-categories]');
   const count = document.getElementById('project-count');
 
   // On small screens the filters scroll sideways. Bring a clipped one fully into view.
@@ -97,7 +91,7 @@ const count = `${String(projects.length).padStart(2, '0')} ${projects.length ===
 
       buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
       items.forEach((item) => {
-        const matches = filter === 'all' || (item.dataset.filters ?? '').split(' ').includes(filter);
+        const matches = filter === 'all' || (item.dataset.categories ?? '').split(' ').includes(filter);
         item.hidden = !matches;
         if (matches) visible += 1;
       });

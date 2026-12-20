@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="620" viewBox="0 0 560 620" role="img" aria-label="Fixture architecture diagram">
+  <!-- Development fixture: test data. A vertical layout stays readable on a 360 px screen. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#444656"/>
+    </marker>
+  </defs>
+  <rect width="560" height="620" fill="#ffffff"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="80" y="30" width="400" height="110" rx="12" fill="#f6f3f2" stroke="#c5c5d9" stroke-width="2"/>
+    <text x="280" y="78" font-size="30" font-weight="700" fill="#1c1b1b">Client</text>
+    <text x="280" y="114" font-size="22" fill="#444656">Fixture box A</text>
+    <line x1="280" y1="140" x2="280" y2="230" stroke="#444656" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="300" y="194" font-size="22" fill="#444656" text-anchor="start">HTTPS</text>
+    <rect x="80" y="240" width="400" height="110" rx="12" fill="#dfe0ff" stroke="#1e35e7" stroke-width="2"/>
+    <text x="280" y="288" font-size="30" font-weight="700" fill="#1c1b1b">API service</text>
+    <text x="280" y="324" font-size="22" fill="#444656">Fixture box B</text>
+    <line x1="280" y1="350" x2="280" y2="440" stroke="#444656" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="300" y="404" font-size="22" fill="#444656" text-anchor="start">Queries</text>
+    <rect x="80" y="450" width="400" height="110" rx="12" fill="#f6f3f2" stroke="#c5c5d9" stroke-width="2"/>
+    <text x="280" y="498" font-size="30" font-weight="700" fill="#1c1b1b">Database</text>
+    <text x="280" y="534" font-size="22" fill="#444656">Fixture box C</text>
+  </g>
+</svg>

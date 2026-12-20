@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Fixture visual placeholder">
+  <!-- Development fixture: test data. Neutral placeholder for the case study hero visual. -->
+  <rect width="1280" height="720" fill="#f0edec"/>
+  <rect x="80" y="80" width="1120" height="560" rx="12" fill="#ffffff" stroke="#c5c5d9" stroke-width="2"/>
+  <rect x="80" y="80" width="1120" height="64" rx="12" fill="#f6f3f2"/>
+  <rect x="80" y="132" width="1120" height="12" fill="#f6f3f2"/>
+  <rect x="128" y="200" width="420" height="24" rx="4" fill="#dfe0ff"/>
+  <rect x="128" y="248" width="640" height="16" rx="4" fill="#ebe7e7"/>
+  <rect x="128" y="280" width="560" height="16" rx="4" fill="#ebe7e7"/>
+  <rect x="128" y="360" width="320" height="200" rx="8" fill="#f6f3f2" stroke="#c5c5d9"/>
+  <rect x="480" y="360" width="320" height="200" rx="8" fill="#f6f3f2" stroke="#c5c5d9"/>
+  <rect x="832" y="360" width="320" height="200" rx="8" fill="#f6f3f2" stroke="#c5c5d9"/>
+  <text x="640" y="470" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#444656" text-anchor="middle">Fixture visual (test data)</text>
+</svg>

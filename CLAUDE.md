@@ -4,9 +4,9 @@ Website portfolio pribadi dengan Astro 7, Tailwind CSS 4, dan TypeScript strict.
 
 ## Sumber acuan
 
-- [docs/DESIGN.md](docs/DESIGN.md): spesifikasi visual. **Desain Figma adalah source of truth.**
+- [docs/DESIGN.md](docs/DESIGN.md): spesifikasi visual. **Figma adalah source of truth** untuk visual identity, design system, Navigation, Hero, Work Experience, About Me & Expertise, Contact, dan Footer. **Stitch** (`docs/design-reference/stitch/`) adalah acuan untuk Selected Projects, All Projects, dan Engineering Case Study, setelah dianalisis dan disetujui pemilik. Lihat DESIGN.md bagian "Design Source of Truth".
 - [docs/ROADMAP.md](docs/ROADMAP.md): urutan pekerjaan dan acceptance criteria per section.
-- Jangan mengarang nilai desain. Nilai bertanda **[cek Figma]** harus diambil dari Figma dulu.
+- Jangan mengarang nilai desain. Nilai bertanda **[cek Figma]** harus diambil dari Figma dulu. HTML export Stitch hanya referensi, bukan kode produksi.
 
 ## Figma MCP
 
